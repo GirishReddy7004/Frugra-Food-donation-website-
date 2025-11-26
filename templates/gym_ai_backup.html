@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section style="padding: 3rem 0 2rem; background: var(--bg-light);">
+    <div class="container" style="display: flex; flex-direction: column; gap: 2rem;">
+        <!-- Header -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem;">
+            <div style="width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-green), var(--primary-light)); display: flex; align-items: center; justify-content: center; font-size: 2.3rem; box-shadow: 0 8px 24px rgba(0,0,0,0.18);">
+                🏋️
+            </div>
+            <div>
+                <h1 style="margin: 0; font-size: 2.1rem; font-weight: 800; color: var(--text-dark);">Gym Members Kitchen</h1>
+                <p style="margin: 0.4rem 0 0; color: var(--text-medium); max-width: 560px;">
+                    Browse high-protein and gym-friendly dishes. Click any dish to see a detailed AI plan on this page
+                    with ingredients, steps and videos.
+                </p>
+            </div>
+        </div>
+
+        <!-- Gym foods list (hidden when a plan is selected) -->
+        {% if not selected_food %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+            {% for item in gym_foods %}
+            <div style="background: white; border-radius: 18px; padding: 1.4rem 1.5rem; box-shadow: 0 4px 14px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 0.75rem;">
+                <div style="width: 100%; border-radius: 12px; overflow: hidden; margin-bottom: 0.6rem;">
+                    <img src="https://source.unsplash.com/400x260/?{{ item.name | replace(' ', '+') }},healthy,food" alt="{{ item.name }}" style="width: 100%; height: 160px; object-fit: cover; display: block;">
+                </div>
+                <div>
+                    <h2 style="margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--text-dark);">{{ item.name }}</h2>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem; color: var(--text-medium);">{{ item.description }}</p>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                    <span style="font-size: 0.8rem; color: var(--text-light);">High protein · Gym mode</span>
+                    <a href="{{ url_for('gym_ai', food=item.name) }}#gym-plan-section" style="padding: 0.55rem 1.1rem; border-radius: 999px; background: var(--primary-green); color: white; font-size: 0.9rem; font-weight: 700; text-decoration: none;">
+                        Open plan
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Selected plan shown on the same page -->
+        {% if selected_food %}
+        <section id="gym-plan-section" style="margin-top: 2rem; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr); gap: 1.75rem; align-items: flex-start;">
+            <!-- Plan text -->
+            <div style="background: white; border-radius: 20px; padding: 1.8rem; box-shadow: 0 6px 18px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 1.1rem;">
+                <div>
+                    <h2 style="margin: 0 0 0.6rem; font-size: 1.3rem; font-weight: 800; color: var(--text-dark);">Gym plan for
+                        {{ selected_food }}</h2>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; font-size: 0.8rem;">
+                        <span style="padding: 0.2rem 0.6rem; border-radius: 999px; background: #f5f7ff; color: var(--text-medium); font-weight: 600;">Mode:
+                            Gym</span>
+                        <span style="padding: 0.2rem 0.6rem; border-radius: 999px; background: #f8faf0; color: var(--text-medium); font-weight: 600;">Goal:
+                            High protein &amp; fitness</span>
+                    </div>
+                    <div style="color: var(--text-medium); line-height: 1.6; white-space: pre-wrap;">
+                        {{ ai_result }}
+                    </div>
+                </div>
+
+                {% if ingredients %}
+                <div>
+                    <h3 style="margin: 0 0 0.5rem; font-size: 1rem; font-weight: 800; color: var(--text-dark);">Ingredients</h3>
+                    <p style="margin: 0 0 0.4rem; font-size: 0.85rem; color: var(--text-light);">Click an ingredient to search for it on the map below.</p>
+                    <ul style="margin: 0; padding-left: 1.1rem; list-style: none; display: flex; flex-direction: column; gap: 0.25rem;">
+                        {% for ing in ingredients %}
+                        <li>
+                            <button type="button" class="ingredient-item" data-ingredient="{{ ing }}" style="width: 100%; text-align: left; border: none; background: #f7f9fc; padding: 0.45rem 0.6rem; border-radius: 8px; font-size: 0.9rem; color: var(--text-medium); cursor: pointer;">
+                                {{ ing }}
+                            </button>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if steps %}
+                <div>
+                    <h3 style="margin: 0 0 0.5rem; font-size: 1rem; font-weight: 800; color: var(--text-dark);">Steps</h3>
+                    <ol style="margin: 0; padding-left: 1.1rem; font-size: 0.9rem; color: var(--text-medium); display: flex; flex-direction: column; gap: 0.25rem;">
+                        {% for s in steps %}
+                        <li>{{ s }}</li>
+                        {% endfor %}
+                    </ol>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Videos -->
+            <div style="background: white; border-radius: 20px; padding: 1.2rem 1.2rem 1.4rem; box-shadow: 0 6px 18px rgba(0,0,0,0.08);">
+                {% if youtube_query %}
+                <h3 style="font-size: 1.1rem; font-weight: 800; margin: 0 0 0.75rem; color: var(--text-dark);">
+                    Video guide for {{ selected_food }}
+                </h3>
+                <p style="margin-top: 0.6rem; font-size: 0.85rem; color: var(--text-light);">
+                    Showing gym-focused YouTube videos for this dish.
+                </p>
+                <ul style="margin: 0.2rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--text-medium);">
+                    <li><a href="https://www.youtube.com/results?search_query={{ youtube_query }}" target="_blank" rel="noopener noreferrer" style="color: var(--primary-green); text-decoration: none;">Basic
+                            {{ selected_food }} gym recipe videos</a></li>
+                    <li><a href="https://www.youtube.com/results?search_query={{ youtube_query }}+high+protein" target="_blank" rel="noopener noreferrer" style="color: var(--primary-green); text-decoration: none;">High-protein
+                            {{ selected_food }} workout-friendly videos</a></li>
+                </ul>
+                {% else %}
+                <p style="margin: 0; font-size: 0.9rem; color: var(--text-medium);">Select a gym dish above to see
+                    video suggestions for it here.</p>
+                {% endif %}
+            </div>
+        </section>
+        {% endif %}
+
+        <section style="background: white; border-radius: 20px; padding: 1.8rem; box-shadow: 0 6px 18px rgba(0,0,0,0.08); margin-top: 2rem;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+                <h3 style="margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--text-dark);">Nearby shops &amp; markets</h3>
+                <span style="font-size: 0.9rem; color: var(--text-light);">
+                    Allow location access so we can show grocery stores and bazaars near you.
+                </span>
+            </div>
+            <div style="position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #e0e0e0; min-height: 260px;">
+                <iframe id="shopsMap" style="border: 0; width: 100%; height: 320px; border-radius: 16px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
+            </div>
+        </section>
+
+        <section style="margin-top: 2rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem;">
+                <div style="background: white; border-radius: 18px; padding: 1.4rem 1.6rem; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+                    <h3 style="margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 800; color: var(--text-dark);">How to use Gym Members Kitchen</h3>
+                    <p style="margin: 0 0 0.4rem; font-size: 0.9rem; color: var(--text-medium);">
+                        This page is designed to quickly guide gym members from choosing a dish to taking action.
+                    </p>
+                    <ul style="margin: 0; padding-left: 1.1rem; font-size: 0.9rem; color: var(--text-medium); list-style: disc;">
+                        <li>Pick any gym-friendly dish from the list.</li>
+                        <li>Open its plan to see high-protein, lower-oil instructions.</li>
+                        <li>Use the video links to follow along on YouTube.</li>
+                        <li>Click ingredients to find nearby places to buy them.</li>
+                    </ul>
+                </div>
+
+                <div style="background: white; border-radius: 18px; padding: 1.4rem 1.6rem; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+                    <h3 style="margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 800; color: var(--text-dark);">Gym meal tips</h3>
+                    <p style="margin: 0; font-size: 0.9rem; color: var(--text-medium);">
+                        Use these dishes around your workouts for better results:
+                    </p>
+                    <ul style="margin: 0.3rem 0 0; padding-left: 1.1rem; font-size: 0.9rem; color: var(--text-medium); list-style: disc;">
+                        <li>Before workout: choose lighter options with carbs (oats bowl, smoothie bowl).</li>
+                        <li>After workout: focus on higher protein (chicken salad, paneer bowl, tofu stir fry).</li>
+                        <li>Avoid very heavy, oily foods right before training.</li>
+                        <li>Drink enough water and adjust portions for your goals.</li>
+                    </ul>
+                </div>
+
+                <div style="background: white; border-radius: 18px; padding: 1.4rem 1.6rem; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+                    <h3 style="margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 800; color: var(--text-dark);">Health &amp; safety note</h3>
+                    <p style="margin: 0; font-size: 0.9rem; color: var(--text-medium);">
+                        The Gym Members Kitchen gives general fitness-friendly food suggestions only. Always:
+                    </p>
+                    <ul style="margin: 0.3rem 0 0; padding-left: 1.1rem; font-size: 0.9rem; color: var(--text-medium); list-style: disc;">
+                        <li>Follow medical or nutrition advice if you have health conditions.</li>
+                        <li>Check for allergies and intolerances before trying new dishes.</li>
+                        <li>Handle, cook and store food safely to avoid contamination.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-light);">
+            Tip: You can always switch back to normal mode by using the regular AI Kitchen from the header.
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var mapFrame = document.getElementById('shopsMap');
+        if (!mapFrame) {
+            return;
+        }
+
+        var currentLat = null;
+        var currentLng = null;
+        var blinkitSearchBase = 'https://blinkit.com/s/?q=';
+
+        function setFallbackMap(queryText) {
+            var q = queryText || 'grocery store, market, bazaar near me';
+            mapFrame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(q) + '&z=12&output=embed';
+        }
+
+        function setMapForIngredient(ingredient) {
+            if (!ingredient) {
+                setFallbackMap();
+                return;
+            }
+            var baseQuery = ingredient + ' grocery store, supermarket, bazaar';
+            if (currentLat !== null && currentLng !== null) {
+                var url = 'https://www.google.com/maps?q=' + encodeURIComponent(baseQuery) + '&ll=' + currentLat + ',' + currentLng + '&z=14&output=embed';
+                mapFrame.src = url;
+            } else {
+                setFallbackMap(baseQuery + ' near me');
+            }
+        }
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                currentLat = position.coords.latitude;
+                currentLng = position.coords.longitude;
+                var query = encodeURIComponent('grocery store, market, bazaar');
+                var url = 'https://www.google.com/maps?q=' + query + '&ll=' + currentLat + ',' + currentLng + '&z=14&output=embed';
+                mapFrame.src = url;
+            }, function(error) {
+                setFallbackMap();
+            }, {
+                enableHighAccuracy: false,
+                timeout: 8000,
+                maximumAge: 600000
+            });
+        } else {
+            setFallbackMap();
+        }
+
+        var ingredientButtons = document.querySelectorAll('.ingredient-item');
+        if (ingredientButtons.length) {
+            ingredientButtons.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var ing = this.getAttribute('data-ingredient');
+                    if (ing) {
+                        var blinkitUrl = blinkitSearchBase + encodeURIComponent(ing);
+                        window.open(blinkitUrl, '_blank');
+                    }
+                    setMapForIngredient(ing);
+                });
+            });
+        }
+    });
+</script>
+{% endblock %}

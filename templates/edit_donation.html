@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Header -->
+<section style="background: linear-gradient(135deg, var(--primary-green), var(--primary-light)); padding: 3rem 0; color: white;">
+    <div class="container">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+            <a href="{{ url_for('donation_details', donation_id=donation.id) }}" style="color: white; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; opacity: 0.9; transition: opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
+                <span style="font-size: 1.5rem;">←</span>
+                <span>Back to Details</span>
+            </a>
+        </div>
+        <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">Edit Donation</h1>
+        <p style="font-size: 1.1rem; opacity: 0.95;">Update your donation information</p>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section style="padding: 3rem 0; background: var(--bg-light); min-height: 70vh;">
+    <div class="container">
+        <div style="max-width: 700px; margin: 0 auto;">
+            <!-- Edit Form Card -->
+            <div style="background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);">
+                <form method="POST" action="{{ url_for('edit_donation', donation_id=donation.id) }}">
+                    <!-- Food Item -->
+                    <div style="margin-bottom: 2rem;">
+                        <label for="food_item" style="display: block; font-weight: 700; color: var(--text-dark); margin-bottom: 0.75rem; font-size: 1rem;">
+                            🍽️ Food Item Name
+                        </label>
+                        <input 
+                            type="text" 
+                            id="food_item" 
+                            name="food_item" 
+                            value="{{ donation.food_item }}"
+                            required
+                            style="width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 1rem; transition: all 0.3s ease; font-family: inherit;"
+                            onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(45, 106, 79, 0.1)'"
+                            onblur="this.style.borderColor='#e0e0e0'; this.style.boxShadow='none'"
+                            placeholder="e.g., Vegetable Biryani, Fresh Bread, Mixed Fruits"
+                        >
+                    </div>
+
+                    <!-- Quantity -->
+                    <div style="margin-bottom: 2rem;">
+                        <label for="quantity" style="display: block; font-weight: 700; color: var(--text-dark); margin-bottom: 0.75rem; font-size: 1rem;">
+                            📦 Quantity
+                        </label>
+                        <input 
+                            type="text" 
+                            id="quantity" 
+                            name="quantity" 
+                            value="{{ donation.quantity }}"
+                            required
+                            style="width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 1rem; transition: all 0.3s ease; font-family: inherit;"
+                            onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(45, 106, 79, 0.1)'"
+                            onblur="this.style.borderColor='#e0e0e0'; this.style.boxShadow='none'"
+                            placeholder="e.g., 10 servings, 5 kg, 20 pieces"
+                        >
+                    </div>
+
+                    <!-- Expiry Date -->
+                    <div style="margin-bottom: 2rem;">
+                        <label for="expiry_date" style="display: block; font-weight: 700; color: var(--text-dark); margin-bottom: 0.75rem; font-size: 1rem;">
+                            📅 Expiry Date
+                        </label>
+                        <input 
+                            type="date" 
+                            id="expiry_date" 
+                            name="expiry_date" 
+                            value="{{ donation.expiry_date.strftime('%Y-%m-%d') }}"
+                            required
+                            style="width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 1rem; transition: all 0.3s ease; font-family: inherit;"
+                            onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(45, 106, 79, 0.1)'"
+                            onblur="this.style.borderColor='#e0e0e0'; this.style.boxShadow='none'"
+                        >
+                    </div>
+
+                    <!-- Status -->
+                    <div style="margin-bottom: 2.5rem;">
+                        <label for="status" style="display: block; font-weight: 700; color: var(--text-dark); margin-bottom: 0.75rem; font-size: 1rem;">
+                            📊 Status
+                        </label>
+                        <select 
+                            id="status" 
+                            name="status"
+                            style="width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 1rem; transition: all 0.3s ease; font-family: inherit; background: white; cursor: pointer;"
+                            onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(45, 106, 79, 0.1)'"
+                            onblur="this.style.borderColor='#e0e0e0'; this.style.boxShadow='none'"
+                        >
+                            <option value="Available" {% if donation.status == 'Available' %}selected{% endif %}>Available</option>
+                            <option value="Claimed" {% if donation.status == 'Claimed' %}selected{% endif %}>Claimed</option>
+                        </select>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button 
+                            type="submit"
+                            style="flex: 1; min-width: 200px; background: var(--primary-green); color: white; border: none; padding: 1.25rem; border-radius: 12px; font-weight: 700; font-size: 1.05rem; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 0.75rem;"
+                            onmouseover="this.style.background='var(--primary-dark)'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(45, 106, 79, 0.3)'"
+                            onmouseout="this.style.background='var(--primary-green)'; this.style.transform='translateY(0)'; this.style.boxShadow='none'"
+                        >
+                            <span style="font-size: 1.3rem;">✓</span>
+                            <span>Save Changes</span>
+                        </button>
+                        
+                        <a 
+                            href="{{ url_for('donation_details', donation_id=donation.id) }}"
+                            style="flex: 1; min-width: 200px; background: #f5f5f5; color: var(--text-dark); border: none; padding: 1.25rem; border-radius: 12px; font-weight: 700; font-size: 1.05rem; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 0.75rem; text-decoration: none;"
+                            onmouseover="this.style.background='#e0e0e0'; this.style.transform='translateY(-2px)'"
+                            onmouseout="this.style.background='#f5f5f5'; this.style.transform='translateY(0)'"
+                        >
+                            <span style="font-size: 1.3rem;">✕</span>
+                            <span>Cancel</span>
+                        </a>
+                    </div>
+                </form>
+
+                <!-- Delete Section -->
+                <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #f5f5f5;">
+                    <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">Danger Zone</h3>
+                    <p style="color: var(--text-medium); margin-bottom: 1.5rem; font-size: 0.95rem;">Once you delete a donation, there is no going back. Please be certain.</p>
+                    
+                    <form method="POST" action="{{ url_for('delete_donation', donation_id=donation.id) }}" onsubmit="return confirm('Are you sure you want to delete this donation? This action cannot be undone.');">
+                        <button 
+                            type="submit"
+                            style="background: #dc3545; color: white; border: none; padding: 1rem 2rem; border-radius: 12px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 0.75rem;"
+                            onmouseover="this.style.background='#c82333'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(220, 53, 69, 0.3)'"
+                            onmouseout="this.style.background='#dc3545'; this.style.transform='translateY(0)'; this.style.boxShadow='none'"
+                        >
+                            <span style="font-size: 1.2rem;">🗑️</span>
+                            <span>Delete Donation</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Info Cards -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                <div style="background: #e3f2fd; border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">💡</div>
+                    <div style="font-weight: 600; color: var(--text-dark); font-size: 0.9rem;">Be accurate with quantities</div>
+                </div>
+                <div style="background: #fff3e0; border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">⏰</div>
+                    <div style="font-weight: 600; color: var(--text-dark); font-size: 0.9rem;">Update expiry dates</div>
+                </div>
+                <div style="background: #e8f5e9; border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">✓</div>
+                    <div style="font-weight: 600; color: var(--text-dark); font-size: 0.9rem;">Mark as claimed when done</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container > div {
+    animation: fadeIn 0.6s ease-out;
+}
+
+input:focus, select:focus {
+    outline: none;
+}
+
+input::placeholder {
+    color: #bdbdbd;
+}
+</style>
+{% endblock %}

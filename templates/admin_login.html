@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .admin-login-page {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        min-height: 100vh;
+        padding: 3rem 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .admin-login-container {
+        max-width: 450px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+    
+    .admin-login-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 24px;
+        padding: 3rem 2.5rem;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(10px);
+    }
+    
+    .admin-login-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .admin-login-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #d32f2f, #f44336);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        margin: 0 auto 1.5rem;
+        box-shadow: 0 10px 30px rgba(211, 47, 47, 0.4);
+    }
+    
+    .admin-login-title {
+        font-size: 2rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #c62828, #d32f2f);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin: 0 0 0.5rem;
+    }
+    
+    .admin-login-subtitle {
+        color: #546E7A;
+        font-size: 0.95rem;
+        margin: 0;
+    }
+    
+    .admin-form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .admin-form-group label {
+        display: block;
+        font-weight: 600;
+        color: #2E7D32;
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+    }
+    
+    .admin-form-group input {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        border: 2px solid #E0E0E0;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #FAFAFA;
+    }
+    
+    .admin-form-group input:focus {
+        outline: none;
+        border-color: #d32f2f;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.1);
+    }
+    
+    .admin-login-btn {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #c62828, #d32f2f);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(211, 47, 47, 0.3);
+    }
+    
+    .admin-login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(211, 47, 47, 0.4);
+    }
+    
+    .admin-back-link {
+        text-align: center;
+        margin-top: 1.5rem;
+    }
+    
+    .admin-back-link a {
+        color: #546E7A;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.3s ease;
+    }
+    
+    .admin-back-link a:hover {
+        color: #2E7D32;
+    }
+    
+    .admin-warning {
+        background: linear-gradient(135deg, #FFF3E0, #FFECB3);
+        border: 1px solid #FFB74D;
+        border-radius: 12px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    
+    .admin-warning p {
+        margin: 0;
+        color: #E65100;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    
+    .error-message {
+        background: #FFEBEE;
+        border: 1px solid #EF9A9A;
+        border-radius: 12px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    
+    .error-message p {
+        margin: 0;
+        color: #C62828;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+</style>
+
+<section class="admin-login-page">
+    <div class="admin-login-container">
+        <div class="admin-login-card">
+            <div class="admin-login-header">
+                <div class="admin-login-icon">🔐</div>
+                <h1 class="admin-login-title">Admin Access</h1>
+                <p class="admin-login-subtitle">Restricted area - Authorized personnel only</p>
+            </div>
+            
+            <div class="admin-warning">
+                <p>⚠️ This area is for administrators only</p>
+            </div>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="error-message">
+                            <p>{{ message }}</p>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <form method="POST" action="{{ url_for('admin_login') }}">
+                <div class="admin-form-group">
+                    <label for="email">📧 Admin Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter admin email" required>
+                </div>
+                <div class="admin-form-group">
+                    <label for="password">🔒 Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter admin password" required>
+                </div>
+                <button type="submit" class="admin-login-btn">Access Admin Panel</button>
+            </form>
+            
+            <div class="admin-back-link">
+                <a href="{{ url_for('index') }}">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

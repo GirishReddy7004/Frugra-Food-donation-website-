@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 4rem 0;">
+    <div style="max-width: 900px; margin: 0 auto;">
+        <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark); margin-bottom: 1rem;">🏛️ City Food Bank</h1>
+        <p style="font-size: 1.05rem; color: var(--text-medium); margin-bottom: 2rem;">
+            City Food Bank is a long–standing community partner that collects surplus food from
+            restaurants, households, and events, and redistributes it to low–income families and
+            homeless individuals in the downtown area.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem;">
+            <div style="background:#f9f9f9; border-radius: 12px; padding: 1.75rem;">
+                <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 0.75rem;">What they do</h2>
+                <ul style="padding-left: 1.2rem; color: var(--text-medium); line-height: 1.7;">
+                    <li>Operate a central warehouse and multiple neighborhood pickup points.</li>
+                    <li>Sort and quality–check donated food to ensure safety.</li>
+                    <li>Coordinate deliveries to shelters, community kitchens, and families.</li>
+                </ul>
+            </div>
+
+            <div style="background:#f9f9f9; border-radius: 12px; padding: 1.75rem;">
+                <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 0.75rem;">How Frugra works with them</h2>
+                <ul style="padding-left: 1.2rem; color: var(--text-medium); line-height: 1.7;">
+                    <li>Donations you list in the downtown area can be claimed by City Food Bank staff.</li>
+                    <li>They receive real‑time notifications when large batches of surplus meals are added.</li>
+                    <li>Impact (meals served, waste prevented) is tracked through Frugra’s dashboard.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="margin-top: 2.5rem; background:#f5f5f5; border-radius: 12px; padding: 1.75rem;">
+            <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.75rem;">When to choose City Food Bank</h2>
+            <p style="color: var(--text-medium); line-height: 1.7;">
+                Select City Food Bank as a preferred partner when you have <strong>larger quantities</strong> of food
+                or <strong>mixed grocery items</strong> that can be sorted and distributed to many households.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

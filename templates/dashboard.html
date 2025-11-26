@@ -1,0 +1,431 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Banner Section -->
+<div style="background: linear-gradient(135deg, rgba(45, 106, 79, 0.95) 0%, rgba(64, 145, 108, 0.9) 100%), url('https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1200') center/cover; padding: 4rem 0; margin-bottom: 2rem; position: relative; overflow: hidden;">
+    <div style="max-width: 100%; padding: 0 2rem; position: relative; z-index: 2;">
+        <div style="max-width: 700px;">
+            <h1 style="color: white; font-size: 3rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.2;">Hey {{ user.username }}! 👋<br>Ready to make an impact today?</h1>
+            <p style="color: rgba(255, 255, 255, 0.95); font-size: 1.2rem; margin-bottom: 2rem;">Share surplus food, earn rewards, and help feed your community</p>
+            
+            <!-- Search Bar -->
+            <div style="background: white; border-radius: 12px; padding: 0.5rem; display: flex; align-items: center; gap: 1rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); max-width: 600px;">
+                <div style="flex: 1; display: flex; align-items: center; gap: 0.75rem; padding: 0 0.5rem;">
+                    <span style="font-size: 1.3rem;">🔍</span>
+                    <input type="text" placeholder="Search for food donations near you..." style="border: none; outline: none; font-size: 1rem; width: 100%; padding: 0.5rem 0; font-family: inherit;">
+                </div>
+                <button style="background: var(--primary-green); color: white; border: none; padding: 0.75rem 2rem; border-radius: 8px; font-weight: 600; cursor: pointer; white-space: nowrap;">Search</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="padding: 0; width: 100%; max-width: 100%;">
+<div style="max-width: 100%; padding: 0 2rem 4rem 2rem;">
+    <!-- Quick Stats Bar -->
+    <div style="background: white; border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 2rem;">
+        <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: 800; color: var(--primary-green);">{{ user.donations|length }}</div>
+            <div style="color: var(--text-medium); font-size: 0.9rem; font-weight: 500;">Donations</div>
+        </div>
+        <div style="width: 1px; height: 40px; background: #e0e0e0;"></div>
+        <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: 800; color: var(--accent-orange);">{% if user.user_type == 'restaurant' %}{{ user.carbon_credits }}{% else %}{{ user.coupons|length }}{% endif %}</div>
+            <div style="color: var(--text-medium); font-size: 0.9rem; font-weight: 500;">{% if user.user_type == 'restaurant' %}Credits{% else %}Rewards{% endif %}</div>
+        </div>
+        <div style="width: 1px; height: 40px; background: #e0e0e0;"></div>
+        <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: 800; color: #1976d2;">{{ (user.donations|length * 3)|int }}</div>
+            <div style="color: var(--text-medium); font-size: 0.9rem; font-weight: 500;">People Helped</div>
+        </div>
+        <div style="width: 1px; height: 40px; background: #e0e0e0;"></div>
+        <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: 800; color: #c2185b;">{{ (user.donations|length * 2)|int }}kg</div>
+            <div style="color: var(--text-medium); font-size: 0.9rem; font-weight: 500;">Waste Saved</div>
+        </div>
+    </div>
+
+    <!-- Achievement Badges Section -->
+    <div style="margin-bottom: 3rem;">
+        <h2 style="color: var(--text-dark); font-size: 1.8rem; font-weight: 700; margin-bottom: 1.5rem;">🏆 Your Achievements</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem;">
+            {% if user.donations|length >= 1 %}
+            <div style="background: linear-gradient(135deg, #fff3e0, #ffe0b2); border-radius: 12px; padding: 1.5rem; text-align: center; border: 2px solid var(--accent-orange);">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">🌟</div>
+                <div style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">First Step</div>
+                <div style="font-size: 0.85rem; color: var(--text-medium);">Made first donation</div>
+            </div>
+            {% endif %}
+            {% if user.donations|length >= 5 %}
+            <div style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-radius: 12px; padding: 1.5rem; text-align: center; border: 2px solid var(--primary-green);">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">🔥</div>
+                <div style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">On Fire</div>
+                <div style="font-size: 0.85rem; color: var(--text-medium);">5+ donations</div>
+            </div>
+            {% endif %}
+            {% if user.donations|length >= 10 %}
+            <div style="background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-radius: 12px; padding: 1.5rem; text-align: center; border: 2px solid #1976d2;">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">💎</div>
+                <div style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Champion</div>
+                <div style="font-size: 0.85rem; color: var(--text-medium);">10+ donations</div>
+            </div>
+            {% endif %}
+            <div style="background: #f5f5f5; border-radius: 12px; padding: 1.5rem; text-align: center; border: 2px dashed #bdbdbd;">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem; opacity: 0.3;">🏅</div>
+                <div style="font-weight: 700; color: var(--text-light); margin-bottom: 0.25rem;">Legend</div>
+                <div style="font-size: 0.85rem; color: var(--text-light);">Locked at 25</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weekly Challenge Section -->
+    <div style="background: linear-gradient(135deg, #fce4ec, #f8bbd0); border-radius: 20px; padding: 2.5rem; margin-bottom: 3rem; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -20px; right: -20px; font-size: 8rem; opacity: 0.1;">🎯</div>
+        <div style="position: relative; z-index: 1;">
+            <div style="display: inline-block; background: rgba(255, 255, 255, 0.5); padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1rem;">
+                <span style="font-weight: 600; color: #c2185b; font-size: 0.85rem;">⏰ WEEKLY CHALLENGE</span>
+            </div>
+            <h3 style="font-size: 1.8rem; font-weight: 800; color: #c2185b; margin-bottom: 1rem;">Share 3 Meals This Week</h3>
+            <p style="color: #880e4f; margin-bottom: 1.5rem; font-size: 1.05rem;">Complete this challenge to earn a special bonus reward!</p>
+            {% set weekly_completed = 3 if weekly_count >= 3 else weekly_count %}
+            <div style="background: rgba(255, 255, 255, 0.5); height: 12px; border-radius: 6px; margin-bottom: 1rem; overflow: hidden;">
+                <div style="background: linear-gradient(90deg, #c2185b, #ec407a); height: 100%; width: {{ ((weekly_completed / 3) * 100)|int }}%; transition: width 0.5s ease;"></div>
+            </div>
+            {% set challenge_complete = weekly_completed >= 3 %}
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: #880e4f; font-weight: 600;">{{ weekly_completed }} / 3 completed</span>
+                {% if challenge_complete %}
+                    {% if weekly_bonus_claimed %}
+                    <span style="background: white; color: #c2185b; padding: 0.5rem 1.25rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; opacity: 0.8; cursor: default;">✅ Bonus Claimed</span>
+                    {% else %}
+                    <a href="{{ url_for('weekly_bonus') }}" style="background: white; color: #c2185b; padding: 0.5rem 1.25rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; text-decoration: none;">🎁 Claim Bonus</a>
+                    {% endif %}
+                {% else %}
+                <span style="background: rgba(255, 255, 255, 0.8); color: #c2185b; padding: 0.5rem 1.25rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; opacity: 0.7; cursor: default;">🎁 Bonus Reward</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Cards -->
+    <div style="margin-bottom: 3rem;">
+        <h2 style="color: var(--text-dark); font-size: 1.8rem; font-weight: 700; margin-bottom: 1.5rem;">What would you like to do?</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+            <!-- Donate Food Card -->
+            <a href="{{ url_for('donate') }}" style="text-decoration: none;">
+                <div class="card" style="background: linear-gradient(135deg, var(--primary-green), var(--primary-light)); color: white; border: none; cursor: pointer; height: 100%; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: -20px; right: -20px; font-size: 6rem; opacity: 0.2;">🍽️</div>
+                    <div style="position: relative; z-index: 1;">
+                        <div style="background: rgba(255, 255, 255, 0.2); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 2rem;">🍽️</div>
+                        <h3 style="color: white; font-size: 1.4rem; margin-bottom: 0.5rem;">Donate Food</h3>
+                        <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.95rem; margin-bottom: 1rem;">Share your surplus meals with those in need</p>
+                        <div style="display: inline-block; background: white; color: var(--primary-green); padding: 0.5rem 1.25rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem;">Start Now →</div>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Browse Donations Card -->
+            <a href="{{ url_for('explore') }}" style="text-decoration: none; display: block; height: 100%;">
+                <div class="card" style="background: linear-gradient(135deg, #ff6b6b, #ee5a6f); color: white; border: none; cursor: pointer; height: 100%; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: -20px; right: -20px; font-size: 6rem; opacity: 0.2;">🔍</div>
+                    <div style="position: relative; z-index: 1;">
+                        <div style="background: rgba(255, 255, 255, 0.2); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 2rem;">🔍</div>
+                        <h3 style="color: white; font-size: 1.4rem; margin-bottom: 0.5rem;">Browse Feed</h3>
+                        <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.95rem; margin-bottom: 1rem;">Discover available food donations nearby</p>
+                        <div style="display: inline-block; background: white; color: #ff6b6b; padding: 0.5rem 1.25rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem;">Explore →</div>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- My Rewards Card -->
+            <a href="{{ url_for('rewards') }}" style="text-decoration: none; display: block; height: 100%;">
+                <div class="card" style="background: linear-gradient(135deg, var(--accent-orange), var(--accent-warm)); color: white; border: none; cursor: pointer; height: 100%; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: -20px; right: -20px; font-size: 6rem; opacity: 0.2;">🎁</div>
+                    <div style="position: relative; z-index: 1;">
+                        <div style="background: rgba(255, 255, 255, 0.2); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 2rem;">🎁</div>
+                        <h3 style="color: white; font-size: 1.4rem; margin-bottom: 0.5rem;">My Rewards</h3>
+                        <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.95rem; margin-bottom: 1rem;">View your earned coupons and credits</p>
+                        <div style="display: inline-block; background: white; color: var(--accent-orange); padding: 0.5rem 1.25rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem;">View All →</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Items in Stock Section -->
+    <div style="margin-bottom: 3rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h2 style="color: var(--text-dark); font-size: 1.8rem; font-weight: 700; margin: 0;">📦 Items in Stock</h2>
+            <span style="background: var(--primary-green); color: white; padding: 0.5rem 1rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem;">{{ user.donations|length }} Items Available</span>
+        </div>
+        
+        {% if user.donations %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+            {% for donation in user.donations %}
+            <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.boxShadow='0 8px 24px rgba(0, 0, 0, 0.12)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='0 2px 12px rgba(0, 0, 0, 0.08)'; this.style.transform='translateY(0)'">
+                <!-- Item Image -->
+                <div style="height: 180px; background: linear-gradient(135deg, #e8f5e9, #f1f8e9); display: flex; align-items: center; justify-content: center; font-size: 5rem; position: relative;">
+                    🍲
+                    {% if donation.status == 'Available' %}
+                    <div style="position: absolute; top: 12px; right: 12px; background: #d1f4e0; color: var(--primary-dark); padding: 0.4rem 0.9rem; border-radius: 50px; font-weight: 600; font-size: 0.8rem;">✓ Available</div>
+                    {% else %}
+                    <div style="position: absolute; top: 12px; right: 12px; background: #e3f2fd; color: #1976d2; padding: 0.4rem 0.9rem; border-radius: 50px; font-weight: 600; font-size: 0.8rem;">🎉 Claimed</div>
+                    {% endif %}
+                </div>
+                
+                <!-- Item Details -->
+                <div style="padding: 1.5rem;">
+                    <h3 style="color: var(--text-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem;">{{ donation.food_item }}</h3>
+                    
+                    <div style="display: grid; gap: 0.75rem; margin-bottom: 1.25rem;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div style="width: 36px; height: 36px; background: #f5f5f5; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">📦</div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--text-light);">Quantity</div>
+                                <div style="font-weight: 600; color: var(--text-dark);">{{ donation.quantity }}</div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div style="width: 36px; height: 36px; background: #f5f5f5; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">📅</div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--text-light);">Expires On</div>
+                                <div style="font-weight: 600; color: var(--text-dark);">{{ donation.expiry_date.strftime('%b %d, %Y') }}</div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div style="width: 36px; height: 36px; background: #f5f5f5; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">🕐</div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--text-light);">Posted</div>
+                                <div style="font-weight: 600; color: var(--text-dark);">{{ donation.created_at.strftime('%b %d') }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 0.75rem;">
+                        <a href="{{ url_for('donation_details', donation_id=donation.id) }}" style="flex: 1; background: var(--primary-green); color: white; border: none; padding: 0.75rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-decoration: none; text-align: center; display: block;" onmouseover="this.style.background='var(--primary-dark)'" onmouseout="this.style.background='var(--primary-green)'">View Details</a>
+                        {% if donation.status == 'Available' %}
+                        <a href="{{ url_for('edit_donation', donation_id=donation.id) }}" style="width: 44px; height: 44px; background: #f5f5f5; border: none; border-radius: 8px; cursor: pointer; font-size: 1.2rem; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; text-decoration: none;" onmouseover="this.style.background='#e0e0e0'" onmouseout="this.style.background='#f5f5f5'">✏️</a>
+                        {% else %}
+                        <div style="width: 44px; height: 44px; background: #f5f5f5; border-radius: 8px; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; color: var(--text-light); font-weight: 600;">
+                            Locked
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div style="background: white; border-radius: 16px; padding: 4rem 2rem; text-align: center; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);">
+            <div style="width: 120px; height: 120px; background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 4rem;">📦</div>
+            <h3 style="color: var(--text-dark); font-size: 1.5rem; margin-bottom: 0.75rem;">No Items in Stock</h3>
+            <p style="color: var(--text-medium); margin-bottom: 2rem; max-width: 400px; margin-left: auto; margin-right: auto;">Start adding food items to your inventory to share with the community.</p>
+            <a href="{{ url_for('donate') }}" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">➕ Add First Item</a>
+        </div>
+        {% endif %}
+    </div>
+
+
+    <!-- Live Feed Section -->
+    <div style="margin-bottom: 3rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h2 style="color: var(--text-dark); font-size: 1.8rem; font-weight: 700; margin: 0;">🔥 Your Donation Activity</h2>
+            <a href="{{ url_for('donation_history') }}" style="color: var(--primary-green); font-weight: 600; text-decoration: none; font-size: 0.95rem;">View All →</a>
+        </div>
+        
+        {% if user.donations %}
+        <div style="display: grid; gap: 1.25rem;">
+            {% for donation in user.donations[:3] %}
+            <div style="background: white; border-radius: 16px; padding: 0; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); overflow: hidden; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.boxShadow='0 8px 24px rgba(0, 0, 0, 0.12)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow='0 2px 12px rgba(0, 0, 0, 0.08)'; this.style.transform='translateY(0)'">
+                <div style="display: flex; gap: 0; align-items: stretch;">
+                    <!-- Food Image Placeholder -->
+                    <div style="width: 180px; min-height: 180px; background: linear-gradient(135deg, #e8f5e9, #f1f8e9); display: flex; align-items: center; justify-content: center; font-size: 4rem; flex-shrink: 0;">
+                        🍱
+                    </div>
+                    
+                    <!-- Content -->
+                    <div style="flex: 1; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem;">
+                                <h3 style="color: var(--text-dark); font-size: 1.4rem; font-weight: 700; margin: 0;">{{ donation.food_item }}</h3>
+                                {% if donation.status == 'Available' %}
+                                <span style="background: #d1f4e0; color: var(--primary-dark); padding: 0.4rem 1rem; border-radius: 50px; font-weight: 600; font-size: 0.85rem; white-space: nowrap;">✓ Available</span>
+                                {% else %}
+                                <span style="background: #e3f2fd; color: #1976d2; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 600; font-size: 0.85rem; white-space: nowrap;">🎉 Claimed</span>
+                                {% endif %}
+                            </div>
+                            
+                            <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-medium);">
+                                    <span style="font-size: 1.1rem;">📦</span>
+                                    <span style="font-size: 0.95rem;"><strong>{{ donation.quantity }}</strong></span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-medium);">
+                                    <span style="font-size: 1.1rem;">📅</span>
+                                    <span style="font-size: 0.95rem;">Expires: <strong>{{ donation.expiry_date.strftime('%b %d, %Y') }}</strong></span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-light);">
+                                    <span style="font-size: 1.1rem;">🕐</span>
+                                    <span style="font-size: 0.85rem;">{{ donation.created_at.strftime('%b %d at %I:%M %p') }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <div style="flex: 1; height: 6px; background: #e0e0e0; border-radius: 3px; overflow: hidden;">
+                                <div style="height: 100%; background: linear-gradient(90deg, var(--primary-green), var(--primary-light)); width: {% if donation.status == 'Claimed' %}100{% else %}60{% endif %}%;"></div>
+                            </div>
+                            <span style="color: var(--text-medium); font-size: 0.85rem; font-weight: 600;">{% if donation.status == 'Claimed' %}Completed{% else %}Active{% endif %}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div style="background: white; border-radius: 16px; padding: 4rem 2rem; text-align: center; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);">
+            <div style="width: 120px; height: 120px; background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 4rem;">🍽️</div>
+            <h3 style="color: var(--text-dark); font-size: 1.5rem; margin-bottom: 0.75rem;">Start Your Impact Journey</h3>
+            <p style="color: var(--text-medium); margin-bottom: 2rem; max-width: 400px; margin-left: auto; margin-right: auto;">You haven't made any donations yet. Be the first to share and make a difference!</p>
+            <a href="{{ url_for('donate') }}" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">🚀 Make Your First Donation</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Impact Journey Timeline -->
+    <div style="margin-bottom: 3rem;">
+        <h2 style="color: var(--text-dark); font-size: 1.8rem; font-weight: 700; margin-bottom: 1.5rem;">📈 Your Impact Journey</h2>
+        <div style="background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);">
+            {% set total_donations = user.donations|length %}
+            {% if total_donations < 6 %}
+                {% set impact_level = 'beginner' %}
+            {% elif total_donations < 16 %}
+                {% set impact_level = 'growing' %}
+            {% elif total_donations < 31 %}
+                {% set impact_level = 'established' %}
+            {% else %}
+                {% set impact_level = 'legend' %}
+            {% endif %}
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center;">
+                <div style="padding: 0.75rem; border-radius: 12px; {% if impact_level == 'beginner' %}box-shadow: 0 0 0 3px var(--primary-green);{% else %}opacity: 0.6;{% endif %}">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem;">🌱</div>
+                    <div style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Beginner</div>
+                    <div style="font-size: 0.9rem; color: var(--text-medium);">0-5 donations</div>
+                </div>
+                <div style="padding: 0.75rem; border-radius: 12px; {% if impact_level == 'growing' %}box-shadow: 0 0 0 3px var(--primary-green);{% else %}opacity: 0.6;{% endif %}">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #fff3e0, #ffe0b2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem;">🌿</div>
+                    <div style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Growing</div>
+                    <div style="font-size: 0.9rem; color: var(--text-medium);">6-15 donations</div>
+                </div>
+                <div style="padding: 0.75rem; border-radius: 12px; {% if impact_level == 'established' %}box-shadow: 0 0 0 3px var(--primary-green);{% else %}opacity: 0.6;{% endif %}">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem;">🌳</div>
+                    <div style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Established</div>
+                    <div style="font-size: 0.9rem; color: var(--text-medium);">16-30 donations</div>
+                </div>
+                <div style="padding: 0.75rem; border-radius: 12px; {% if impact_level == 'legend' %}box-shadow: 0 0 0 3px var(--primary-green);{% else %}opacity: 0.6;{% endif %}">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #f3e5f5, #e1bee7); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem;">🌲</div>
+                    <div style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Legend</div>
+                    <div style="font-size: 0.9rem; color: var(--text-medium);">30+ donations</div>
+                </div>
+            </div>
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e0e0e0; text-align: center;">
+                <p style="color: var(--text-medium); margin-bottom: 0.5rem;">You are currently at:</p>
+                <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary-green);">
+                    {% if impact_level == 'beginner' %}🌱 Beginner Level{% elif impact_level == 'growing' %}🌿 Growing Level{% elif impact_level == 'established' %}🌳 Established Level{% else %}🌲 Legend Level{% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Tips & Resources -->
+    <div style="margin-bottom: 3rem;">
+        <h2 style="color: var(--text-dark); font-size: 1.8rem; font-weight: 700; margin-bottom: 1.5rem;">💡 Tips & Resources</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+            <div style="background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border-radius: 16px; padding: 2rem; border-left: 4px solid var(--primary-green);">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">📝</div>
+                <h3 style="font-size: 1.3rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.75rem;">Best Practices</h3>
+                <p style="color: var(--text-medium); line-height: 1.6; margin-bottom: 1rem;">Learn how to properly store and share food to maximize impact and safety.</p>
+                <a href="{{ url_for('best_practices') }}" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Read Guide →</a>
+            </div>
+            <div style="background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-radius: 16px; padding: 2rem; border-left: 4px solid #1976d2;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🤝</div>
+                <h3 style="font-size: 1.3rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.75rem;">Partner Network</h3>
+                <p style="color: var(--text-medium); line-height: 1.6; margin-bottom: 1rem;">Connect with local shelters and organizations in your area.</p>
+                <a href="{{ url_for('partner_network') }}" style="color: #1976d2; font-weight: 600; text-decoration: none;">Read Guide →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Goals -->
+    <div style="margin-bottom: 3rem;">
+        <h2 style="color: var(--text-dark); font-size: 1.8rem; font-weight: 700; margin-bottom: 1.5rem;">🎯 Your Monthly Goals</h2>
+        <div style="background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);">
+            {% set monthly_donations = monthly_count %}
+            {% set monthly_people = (monthly_donations * 3)|int %}
+            {% set monthly_waste = (monthly_donations * 2)|int %}
+
+            {% set donations_pct = ((monthly_donations / 10 * 100)|int) if monthly_donations < 10 else 100 %}
+            {% set people_pct = ((monthly_people / 30 * 100)|int) if monthly_people < 30 else 100 %}
+            {% set waste_pct = ((monthly_waste / 20 * 100)|int) if monthly_waste < 20 else 100 %}
+
+            <div style="display: grid; gap: 2rem;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                        <span style="font-weight: 700; color: var(--text-dark);">Donations Goal (This Month)</span>
+                        <span style="font-weight: 700; color: var(--primary-green);">{{ monthly_donations }} / 10</span>
+                    </div>
+                    <div style="background: #e0e0e0; height: 10px; border-radius: 5px; overflow: hidden;">
+                        <div style="background: linear-gradient(90deg, var(--primary-green), var(--primary-light)); height: 100%; width: {{ donations_pct }}%; transition: width 0.5s ease;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                        <span style="font-weight: 700; color: var(--text-dark);">People Helped Goal (This Month)</span>
+                        <span style="font-weight: 700; color: #1976d2;">{{ monthly_people }} / 30</span>
+                    </div>
+                    <div style="background: #e0e0e0; height: 10px; border-radius: 5px; overflow: hidden;">
+                        <div style="background: linear-gradient(90deg, #1976d2, #42a5f5); height: 100%; width: {{ people_pct }}%; transition: width 0.5s ease;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                        <span style="font-weight: 700; color: var(--text-dark);">Waste Reduction Goal (This Month)</span>
+                        <span style="font-weight: 700; color: #c2185b;">{{ monthly_waste }}kg / 20kg</span>
+                    </div>
+                    <div style="background: #e0e0e0; height: 10px; border-radius: 5px; overflow: hidden;">
+                        <div style="background: linear-gradient(90deg, #c2185b, #ec407a); height: 100%; width: {{ waste_pct }}%; transition: width 0.5s ease;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Impact Banner -->
+    <div style="background: linear-gradient(135deg, var(--primary-green), var(--primary-light)); border-radius: 20px; padding: 3rem; text-align: center; color: white; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -50px; right: -50px; font-size: 12rem; opacity: 0.1;">🌍</div>
+        <div style="position: relative; z-index: 1;">
+            <div style="font-size: 3.5rem; margin-bottom: 1rem;">🌍</div>
+            <h2 style="color: white; font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem;">You're Making a Real Difference!</h2>
+            <p style="font-size: 1.15rem; opacity: 0.95; max-width: 650px; margin: 0 auto 2rem;">Every donation helps reduce food waste and feeds those in need. Together, we're building a more sustainable and compassionate community.</p>
+            <div style="display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                <div style="background: rgba(255, 255, 255, 0.2); padding: 1rem 1.5rem; border-radius: 12px; backdrop-filter: blur(10px);">
+                    <div style="font-size: 1.5rem; font-weight: 800;">{{ user.donations|length }}</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Meals Shared</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.2); padding: 1rem 1.5rem; border-radius: 12px; backdrop-filter: blur(10px);">
+                    <div style="font-size: 1.5rem; font-weight: 800;">{{ (user.donations|length * 3)|int }}</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Lives Touched</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.2); padding: 1rem 1.5rem; border-radius: 12px; backdrop-filter: blur(10px);">
+                    <div style="font-size: 1.5rem; font-weight: 800;">{{ (user.donations|length * 2)|int }}kg</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Waste Prevented</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

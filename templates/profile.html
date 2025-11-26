@@ -1,0 +1,593 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section style="background: linear-gradient(135deg, var(--primary-green), var(--primary-light)); padding: 3rem 0 2rem; color: white;">
+    <div class="container">
+        <div style="display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;">
+            <div style="width: 100px; height: 100px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--primary-green); font-weight: 900; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);">
+                {{ user.username[0].upper() }}
+            </div>
+            <div style="flex: 1;">
+                <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; color: white;">{{ user.username }}</h1>
+                <p style="font-size: 1.1rem; opacity: 0.95;">{{ user.email }}</p>
+                <div style="display: inline-block; background: rgba(255, 255, 255, 0.2); padding: 0.5rem 1.25rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; margin-top: 0.5rem;">
+                    {% if user.user_type == 'restaurant' %}
+                    🍴 Restaurant Account
+                    {% elif user.user_type == 'organization' %}
+                    🏢 Organization Account
+                    {% else %}
+                    👤 Individual Account
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<div class="container" style="max-width: 1200px; padding: 3rem 0;">
+    <div style="display: grid; grid-template-columns: 250px 1fr; gap: 3rem;" class="profile-layout">
+        
+        <!-- Sidebar Navigation -->
+        <div>
+            <div style="background: white; border-radius: 20px; padding: 1.5rem; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); position: sticky; top: 100px;">
+                <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.5rem;">Settings</h3>
+                <nav style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <a href="#profile-info" class="nav-item active" style="padding: 0.85rem 1.25rem; border-radius: 12px; text-decoration: none; color: var(--text-dark); font-weight: 600; transition: all 0.3s ease; display: flex; align-items: center; gap: 0.75rem; background: var(--bg-light);">
+                        <span style="font-size: 1.3rem;">👤</span>
+                        <span>Profile Info</span>
+                    </a>
+                    <a href="#security" class="nav-item" style="padding: 0.85rem 1.25rem; border-radius: 12px; text-decoration: none; color: var(--text-medium); font-weight: 600; transition: all 0.3s ease; display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="font-size: 1.3rem;">🔒</span>
+                        <span>Security</span>
+                    </a>
+                    <a href="#privacy" class="nav-item" style="padding: 0.85rem 1.25rem; border-radius: 12px; text-decoration: none; color: var(--text-medium); font-weight: 600; transition: all 0.3s ease; display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="font-size: 1.3rem;">🛡️</span>
+                        <span>Privacy</span>
+                    </a>
+                    <a href="#notifications" class="nav-item" style="padding: 0.85rem 1.25rem; border-radius: 12px; text-decoration: none; color: var(--text-medium); font-weight: 600; transition: all 0.3s ease; display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="font-size: 1.3rem;">🔔</span>
+                        <span>Notifications</span>
+                    </a>
+                    <a href="#danger-zone" class="nav-item" style="padding: 0.85rem 1.25rem; border-radius: 12px; text-decoration: none; color: #c62828; font-weight: 600; transition: all 0.3s ease; display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="font-size: 1.3rem;">⚠️</span>
+                        <span>Danger Zone</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div>
+            <!-- Profile Information Section -->
+            <div id="profile-info" class="settings-section" style="background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); margin-bottom: 2rem;">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--border-light);">
+                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary-green), var(--primary-light)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">👤</div>
+                    <div>
+                        <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--text-dark); margin: 0;">Profile Information</h2>
+                        <p style="color: var(--text-medium); margin: 0; font-size: 0.95rem;">Update your personal details</p>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('profile') }}">
+                    <input type="hidden" name="action" value="update_profile">
+                    
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" value="{{ user.username }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" value="{{ user.email }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Account Type</label>
+                        <input type="text" value="{{ user.user_type|title }}" disabled style="background: var(--bg-light); cursor: not-allowed;">
+                        <small style="color: var(--text-light); font-size: 0.85rem; display: block; margin-top: 0.5rem;">Account type cannot be changed</small>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1rem;">
+                        💾 Save Changes
+                    </button>
+                </form>
+            </div>
+
+            <!-- Security Section -->
+            <div id="security" class="settings-section" style="background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); margin-bottom: 2rem;">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--border-light);">
+                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #1976d2, #42a5f5); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">🔒</div>
+                    <div>
+                        <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--text-dark); margin: 0;">Security Settings</h2>
+                        <p style="color: var(--text-medium); margin: 0; font-size: 0.95rem;">Manage your password and security</p>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('profile') }}">
+                    <input type="hidden" name="action" value="change_password">
+                    
+                    <div class="form-group">
+                        <label for="old_password">Current Password</label>
+                        <input type="password" id="old_password" name="old_password" placeholder="Enter your current password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new_password">New Password</label>
+                        <input type="password" id="new_password" name="new_password" placeholder="Enter new password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm New Password</label>
+                        <input type="password" id="confirm_password" placeholder="Confirm new password" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1rem;">
+                        🔐 Change Password
+                    </button>
+                </form>
+            </div>
+
+            <!-- Privacy Settings -->
+            <div id="privacy" class="settings-section" style="background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); margin-bottom: 2rem;">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--border-light);">
+                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #7b1fa2, #9c27b0); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">🛡️</div>
+                    <div>
+                        <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--text-dark); margin: 0;">Privacy Settings</h2>
+                        <p style="color: var(--text-medium); margin: 0; font-size: 0.95rem;">Control your privacy preferences</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem; background: var(--bg-light); border-radius: 12px;">
+                        <div>
+                            <div style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Profile Visibility</div>
+                            <div style="color: var(--text-medium); font-size: 0.9rem;">Make your profile visible to other users</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" class="toggle-input" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem; background: var(--bg-light); border-radius: 12px;">
+                        <div>
+                            <div style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Show Email</div>
+                            <div style="color: var(--text-medium); font-size: 0.9rem;">Display email on your public profile</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" class="toggle-input">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem; background: var(--bg-light); border-radius: 12px;">
+                        <div>
+                            <div style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Show Donation History</div>
+                            <div style="color: var(--text-medium); font-size: 0.9rem;">Let others see your donation activity</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" class="toggle-input" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notification Settings -->
+            <div id="notifications" class="settings-section" style="background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); margin-bottom: 2rem;">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--border-light);">
+                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-orange), var(--accent-warm)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">🔔</div>
+                    <div>
+                        <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--text-dark); margin: 0;">Notification Preferences</h2>
+                        <p style="color: var(--text-medium); margin: 0; font-size: 0.95rem;">Choose what notifications you receive</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem; background: var(--bg-light); border-radius: 12px;">
+                        <div>
+                            <div style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Email Notifications</div>
+                            <div style="color: var(--text-medium); font-size: 0.9rem;">Receive updates via email</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" class="toggle-input" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem; background: var(--bg-light); border-radius: 12px;">
+                        <div>
+                            <div style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Donation Alerts</div>
+                            <div style="color: var(--text-medium); font-size: 0.9rem;">Get notified when someone requests your food</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" class="toggle-input" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem; background: var(--bg-light); border-radius: 12px;">
+                        <div>
+                            <div style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.25rem;">Reward Updates</div>
+                            <div style="color: var(--text-medium); font-size: 0.9rem;">Notifications about new rewards and coupons</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" class="toggle-input" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Stats -->
+            <div style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-radius: 20px; padding: 2.5rem; margin-bottom: 2rem; border: 2px solid var(--primary-green);">
+                <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 2rem;">📊 Your Impact</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem;">
+                    <div style="background: white; padding: 1.5rem; border-radius: 16px; text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary-green); margin-bottom: 0.5rem;">{{ user.donations|length }}</div>
+                        <div style="color: var(--text-medium); font-weight: 600;">Total Donations</div>
+                    </div>
+                    {% if user.user_type == 'restaurant' %}
+                    <div style="background: white; padding: 1.5rem; border-radius: 16px; text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--accent-orange); margin-bottom: 0.5rem;">{{ user.carbon_credits }}</div>
+                        <div style="color: var(--text-medium); font-weight: 600;">Carbon Credits</div>
+                    </div>
+                    {% else %}
+                    <div style="background: white; padding: 1.5rem; border-radius: 16px; text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--accent-orange); margin-bottom: 0.5rem;">{{ user.coupons|length }}</div>
+                        <div style="color: var(--text-medium); font-weight: 600;">Rewards Earned</div>
+                    </div>
+                    {% endif %}
+                    <div style="background: white; padding: 1.5rem; border-radius: 16px; text-align: center;">
+                        <div style="margin-bottom: 0.5rem;">
+                            <div style="font-size: 1.2rem; color: #ffa726; margin-bottom: 0.25rem;">⭐⭐⭐⭐⭐</div>
+                            <div style="font-size: 2rem; font-weight: 800; color: #1976d2;">5.0</div>
+                        </div>
+                        <div style="color: var(--text-medium); font-weight: 600;">Your Rating</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div id="danger-zone" class="settings-section" style="background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); border: 3px solid #ffcdd2;">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid #ffcdd2;">
+                    <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #d32f2f, #f44336); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">⚠️</div>
+                    <div>
+                        <h2 style="font-size: 1.8rem; font-weight: 800; color: #c62828; margin: 0;">Danger Zone</h2>
+                        <p style="color: var(--text-medium); margin: 0; font-size: 0.95rem;">Irreversible and destructive actions</p>
+                    </div>
+                </div>
+
+                <div style="background: #ffebee; padding: 2rem; border-radius: 16px; border: 2px solid #ffcdd2; margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.3rem; font-weight: 700; color: #c62828; margin-bottom: 1rem;">Delete Account</h3>
+                    <p style="color: #d32f2f; margin-bottom: 1.5rem; line-height: 1.6;">Once you delete your account, there is no going back. This will permanently delete:</p>
+                    <ul style="color: #d32f2f; margin-bottom: 1.5rem; padding-left: 1.5rem; line-height: 1.8;">
+                        <li>Your profile and personal information</li>
+                        <li>All your donation history</li>
+                        <li>Your earned rewards and coupons</li>
+                        <li>Your carbon credits</li>
+                    </ul>
+                    
+                    <button type="button" onclick="confirmDelete()" style="background: #d32f2f; color: white; border: none; padding: 1rem 2.5rem; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);" onmouseover="this.style.background='#b71c1c'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(211, 47, 47, 0.4)'" onmouseout="this.style.background='#d32f2f'; this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(211, 47, 47, 0.3)'">
+                        🗑️ Delete My Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="deleteModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 10000; align-items: center; justify-content: center;">
+    <div style="background: white; border-radius: 24px; padding: 3rem; max-width: 500px; margin: 2rem; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); animation: fadeInUp 0.3s ease-out;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <div style="font-size: 5rem; margin-bottom: 1rem;">⚠️</div>
+            <h2 style="font-size: 2rem; font-weight: 800; color: #c62828; margin-bottom: 1rem;">Delete Account?</h2>
+            <p style="color: var(--text-medium); line-height: 1.6;">This action cannot be undone. All your data will be permanently deleted.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('profile') }}">
+            <input type="hidden" name="action" value="delete_account">
+            
+            <div class="form-group" style="margin-bottom: 2rem;">
+                <label style="font-weight: 700; color: var(--text-dark);">Type "DELETE" to confirm</label>
+                <input type="text" id="confirmText" placeholder="Type DELETE" required style="text-transform: uppercase;">
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <button type="button" onclick="closeModal()" class="btn-secondary" style="flex: 1; padding: 1rem; font-size: 1rem;">
+                    Cancel
+                </button>
+                <button type="submit" onclick="return validateDelete()" style="flex: 1; background: #d32f2f; color: white; border: none; padding: 1rem; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer;">
+                    Delete Forever
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Smooth scroll to sections
+document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Remove active class from all
+        document.querySelectorAll('.nav-item').forEach(nav => {
+            nav.style.background = 'transparent';
+            nav.style.color = 'var(--text-medium)';
+        });
+        
+        // Add active to clicked
+        this.style.background = 'var(--bg-light)';
+        this.style.color = 'var(--text-dark)';
+        
+        // Scroll to section
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+
+// Delete confirmation
+function confirmDelete() {
+    document.getElementById('deleteModal').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('deleteModal').style.display = 'none';
+    document.getElementById('confirmText').value = '';
+}
+
+function validateDelete() {
+    const inputEl = document.getElementById('confirmText');
+    const confirmText = inputEl ? inputEl.value.trim().toUpperCase() : '';
+    if (confirmText !== 'DELETE') {
+        alert('Please type DELETE to confirm account deletion');
+        return false;
+    }
+    return true;
+}
+
+// Close modal on outside click
+document.getElementById('deleteModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeModal();
+    }
+});
+</script>
+
+<style>
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Improve form clarity */
+.form-group label {
+    display: block;
+    font-size: 1rem !important;
+    color: #0d0d0d !important;
+    font-weight: 800 !important;
+    margin-bottom: 0.75rem !important;
+    letter-spacing: 0.3px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    font-size: 1rem !important;
+    padding: 1rem 1.25rem !important;
+    border: 2px solid var(--border-light) !important;
+    color: var(--text-dark) !important;
+    font-weight: 600 !important;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-green) !important;
+    box-shadow: 0 0 0 4px rgba(45, 106, 79, 0.1) !important;
+}
+
+.form-group small {
+    font-weight: 600 !important;
+    color: #666666 !important;
+}
+
+/* Section headings - much clearer */
+h2 {
+    color: #0d0d0d !important;
+    font-weight: 900 !important;
+}
+
+h3 {
+    color: #0d0d0d !important;
+    font-weight: 800 !important;
+}
+
+p {
+    color: #2d2d2d !important;
+    font-weight: 600 !important;
+}
+
+/* Privacy toggle labels - clearer */
+[style*="font-weight: 700"] {
+    color: #0d0d0d !important;
+    font-weight: 800 !important;
+}
+
+/* Settings sections - better contrast */
+.settings-section {
+    border: 2px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Navigation items - clearer */
+.nav-item {
+    font-weight: 700 !important;
+}
+
+.nav-item.active,
+.nav-item[style*="background: var(--bg-light)"] {
+    background: var(--bg-light) !important;
+    color: #0d0d0d !important;
+    font-weight: 800 !important;
+}
+
+/* Stats cards - better visibility */
+[style*="Total Donations"],
+[style*="Carbon Credits"],
+[style*="Rating"] {
+    color: #2d2d2d !important;
+    font-weight: 700 !important;
+}
+
+/* Danger zone - more prominent */
+#danger-zone {
+    border: 3px solid #ff6b6b !important;
+}
+
+#danger-zone h2 {
+    color: #c62828 !important;
+}
+
+#danger-zone p,
+#danger-zone li {
+    color: #d32f2f !important;
+    font-weight: 600 !important;
+}
+
+/* Responsive layout */
+@media (max-width: 968px) {
+    .profile-layout {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Reusable toggle switch for privacy/notification settings */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 70px;
+    height: 32px;
+}
+
+.toggle-input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    border-radius: 32px;
+    transition: 0.3s;
+}
+
+.toggle-slider::before {
+    position: absolute;
+    content: "";
+    height: 24px;
+    width: 24px;
+    left: 4px;
+    top: 4px;
+    background-color: #fff;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.toggle-slider::after {
+    position: absolute;
+    content: "Off";
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #555;
+    text-transform: uppercase;
+}
+
+.toggle-input:checked + .toggle-slider {
+    background-color: var(--primary-green);
+}
+
+.toggle-input:checked + .toggle-slider::before {
+    transform: translateX(38px);
+}
+
+.toggle-input:checked + .toggle-slider::after {
+    content: "On";
+    left: 10px;
+    right: auto;
+    color: #fff;
+}
+
+/* Dark mode support - enhanced */
+[data-theme="dark"] .settings-section {
+    background: #2d2d2d !important;
+    border: 2px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-theme="dark"] .nav-item {
+    color: #d0d0d0 !important;
+}
+
+[data-theme="dark"] .nav-item.active,
+[data-theme="dark"] .nav-item[style*="background: var(--bg-light)"] {
+    background: #3a3a3a !important;
+    color: #f5f5f5 !important;
+}
+
+[data-theme="dark"] #deleteModal > div {
+    background: #2d2d2d !important;
+}
+
+[data-theme="dark"] h2,
+[data-theme="dark"] h3 {
+    color: #f5f5f5 !important;
+}
+
+[data-theme="dark"] p {
+    color: #d0d0d0 !important;
+}
+
+[data-theme="dark"] .form-group label {
+    color: #f5f5f5 !important;
+}
+
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group select {
+    background: #1a1a1a !important;
+    color: #e8e8e8 !important;
+    border-color: #404040 !important;
+}
+
+[data-theme="dark"] h2[style*="color: #c62828"] {
+    color: #ff6b6b !important;
+}
+
+[data-theme="dark"] [style*="background: var(--bg-light)"] {
+    background: #1a1a1a !important;
+}
+
+[data-theme="dark"] [style*="background: white"]:not([style*="gradient"]) {
+    background: #2d2d2d !important;
+}
+</style>
+{% endblock %}

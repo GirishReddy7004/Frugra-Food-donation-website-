@@ -1,0 +1,3 @@
+ID    Username             Email                          Type            Credits   
+--------------------------------------------------------------------------------
+1     fghjdfj              dfgdfhdfx@gmail.com            restaurant      0         

@@ -1,0 +1,558 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section with Impact -->
+<section style="background: linear-gradient(135deg, rgba(27, 67, 50, 0.95), rgba(45, 106, 79, 0.92)), url('https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1600') center/cover; min-height: 85vh; display: flex; align-items: center; position: relative; overflow: hidden;">
+    <div style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 50%, rgba(247, 127, 0, 0.1) 0%, transparent 60%);"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+        <div style="max-width: 700px;">
+            <h1 style="color: white; font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);">
+                Fight Food Waste.<br>Feed Communities.
+            </h1>
+            <p style="color: rgba(255, 255, 255, 0.95); font-size: 1.4rem; margin-bottom: 2.5rem; line-height: 1.6;">
+                Join thousands making a difference. Share surplus food with those in need and earn rewards while building a sustainable future.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('signup') }}" class="btn-primary" style="background: white; color: var(--primary-green) !important; font-size: 1.2rem; padding: 1.25rem 3rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);">
+                    Get Started Free
+                </a>
+                <a href="{{ url_for('login') }}" style="color: white; font-size: 1.2rem; padding: 1.25rem 3rem; border: 2px solid white; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;" onmouseover="this.style.background='white'; this.style.color='var(--primary-green)'" onmouseout="this.style.background='transparent'; this.style.color='white'">
+                    Sign In
+                </a>
+                {% else %}
+                <a href="{{ url_for('donate') }}" class="btn-primary" style="background: white; color: var(--primary-green) !important; font-size: 1.2rem; padding: 1.25rem 3rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);">
+                    🍽️ Share Food Now
+                </a>
+                <a href="{{ url_for('dashboard') }}" style="color: white; font-size: 1.2rem; padding: 1.25rem 3rem; border: 2px solid white; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;" onmouseover="this.style.background='white'; this.style.color='var(--primary-green)'" onmouseout="this.style.background='transparent'; this.style.color='white'">
+                    View Dashboard
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Live Impact Counter -->
+<section style="background: white; padding: 3rem 0; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; text-align: center;">
+            <div>
+                <div style="font-size: 3.5rem; font-weight: 800; color: var(--primary-green); margin-bottom: 0.5rem;">1.2M+</div>
+                <div style="color: var(--text-medium); font-size: 1.1rem; font-weight: 600;">Meals Shared</div>
+                <div style="color: var(--text-light); font-size: 0.9rem; margin-top: 0.25rem;">+ 2,847 today</div>
+            </div>
+            <div>
+                <div style="font-size: 3.5rem; font-weight: 800; color: var(--accent-orange); margin-bottom: 0.5rem;">45K+</div>
+                <div style="color: var(--text-medium); font-size: 1.1rem; font-weight: 600;">Active Donors</div>
+                <div style="color: var(--text-light); font-size: 0.9rem; margin-top: 0.25rem;">+ 127 this week</div>
+            </div>
+            <div>
+                <div style="font-size: 3.5rem; font-weight: 800; color: #1976d2; margin-bottom: 0.5rem;">850+</div>
+                <div style="color: var(--text-medium); font-size: 1.1rem; font-weight: 600;">Partner Organizations</div>
+                <div style="color: var(--text-light); font-size: 0.9rem; margin-top: 0.25rem;">Growing daily</div>
+            </div>
+            <div>
+                <div style="font-size: 3.5rem; font-weight: 800; color: #c2185b; margin-bottom: 0.5rem;">2.4M kg</div>
+                <div style="color: var(--text-medium); font-size: 1.1rem; font-weight: 600;">Waste Prevented</div>
+                <div style="color: var(--text-light); font-size: 0.9rem; margin-top: 0.25rem;">Environmental impact</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="section" style="background: var(--bg-light); padding: 6rem 0;">
+    <div class="container">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto 4rem;">
+            <h2 style="font-size: 3rem; font-weight: 800; color: var(--text-dark); margin-bottom: 1rem;">Simple. Fast. Impactful.</h2>
+            <p style="font-size: 1.2rem; color: var(--text-medium); line-height: 1.7;">Making a difference has never been easier. Follow these three simple steps to start your impact journey.</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem;">
+            <div style="text-align: center;">
+                <div style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--primary-green), var(--primary-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; font-size: 3rem; box-shadow: 0 8px 24px rgba(45, 106, 79, 0.25);">
+                    📱
+                </div>
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">1. Sign Up Free</h3>
+                <p style="color: var(--text-medium); font-size: 1.1rem; line-height: 1.7;">Create your account in seconds. No fees, no commitments. Join our community of changemakers today.</p>
+            </div>
+            
+            <div style="text-align: center;">
+                <div style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--accent-orange), var(--accent-warm)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; font-size: 3rem; box-shadow: 0 8px 24px rgba(247, 127, 0, 0.25);">
+                    🍽️
+                </div>
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">2. Share Food</h3>
+                <p style="color: var(--text-medium); font-size: 1.1rem; line-height: 1.7;">List your surplus food with a few taps. We'll connect you with nearby shelters and individuals in need.</p>
+            </div>
+            
+            <div style="text-align: center;">
+                <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #1976d2, #42a5f5); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; font-size: 3rem; box-shadow: 0 8px 24px rgba(25, 118, 210, 0.25);">
+                    🎁
+                </div>
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">3. Earn Rewards</h3>
+                <p style="color: var(--text-medium); font-size: 1.1rem; line-height: 1.7;">Get carbon credits, discount coupons, and recognition. Your generosity deserves to be celebrated!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Causes / Urgent Needs -->
+<section class="section" style="padding: 6rem 0;">
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+            <div>
+                <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark); margin-bottom: 0.5rem;">Urgent: Communities in Need</h2>
+                <p style="color: var(--text-medium); font-size: 1.1rem;">Your donation can make an immediate impact</p>
+            </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+            <!-- Cause Card 1 -->
+            <div class="card" style="padding: 0; overflow: hidden; border-radius: 16px;">
+                <div style="height: 220px; background: linear-gradient(135deg, #e8f5e9, #c8e6c9); display: flex; align-items: center; justify-content: center; font-size: 5rem;">
+                    🏘️
+                </div>
+                <div style="padding: 2rem;">
+                    <div style="display: inline-block; background: #ffebee; color: #c62828; padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;">URGENT</div>
+                    <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-dark);">Local Shelter Support</h3>
+                    <p style="color: var(--text-medium); margin-bottom: 1.5rem; line-height: 1.6;">Help provide meals to 150 families at the Downtown Community Shelter. Every meal counts.</p>
+                    <div style="background: #e0e0e0; height: 8px; border-radius: 4px; margin-bottom: 1rem; overflow: hidden;">
+                        <div style="background: linear-gradient(90deg, var(--primary-green), var(--primary-light)); height: 100%; width: 67%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                        <span style="color: var(--text-medium); font-size: 0.95rem;"><strong style="color: var(--text-dark);">2,847</strong> meals shared</span>
+                        <span style="color: var(--text-medium); font-size: 0.95rem;"><strong style="color: var(--text-dark);">67%</strong> complete</span>
+                    </div>
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('donate') }}" class="btn-primary" style="width: 100%; text-align: center; display: block;">Donate Now</a>
+                    {% else %}
+                    <a href="{{ url_for('signup') }}" class="btn-primary" style="width: 100%; text-align: center; display: block;">Donate Now</a>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Cause Card 2 -->
+            <div class="card" style="padding: 0; overflow: hidden; border-radius: 16px;">
+                <div style="height: 220px; background: linear-gradient(135deg, #fff3e0, #ffe0b2); display: flex; align-items: center; justify-content: center; font-size: 5rem;">
+                    🏫
+                </div>
+                <div style="padding: 2rem;">
+                    <div style="display: inline-block; background: #e3f2fd; color: #1565c0; padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;">ONGOING</div>
+                    <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-dark);">School Lunch Program</h3>
+                    <p style="color: var(--text-medium); margin-bottom: 1.5rem; line-height: 1.6;">Support nutritious meals for 500 students in underserved schools across the city.</p>
+                    <div style="background: #e0e0e0; height: 8px; border-radius: 4px; margin-bottom: 1rem; overflow: hidden;">
+                        <div style="background: linear-gradient(90deg, var(--accent-orange), var(--accent-warm)); height: 100%; width: 45%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                        <span style="color: var(--text-medium); font-size: 0.95rem;"><strong style="color: var(--text-dark);">1,234</strong> meals shared</span>
+                        <span style="color: var(--text-medium); font-size: 0.95rem;"><strong style="color: var(--text-dark);">45%</strong> complete</span>
+                    </div>
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('donate') }}" class="btn-primary" style="width: 100%; text-align: center; display: block;">Donate Now</a>
+                    {% else %}
+                    <a href="{{ url_for('signup') }}" class="btn-primary" style="width: 100%; text-align: center; display: block;">Donate Now</a>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Cause Card 3 -->
+            <div class="card" style="padding: 0; overflow: hidden; border-radius: 16px;">
+                <div style="height: 220px; background: linear-gradient(135deg, #fce4ec, #f8bbd0); display: flex; align-items: center; justify-content: center; font-size: 5rem;">
+                    👵
+                </div>
+                <div style="padding: 2rem;">
+                    <div style="display: inline-block; background: #f3e5f5; color: #6a1b9a; padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;">FEATURED</div>
+                    <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-dark);">Senior Care Meals</h3>
+                    <p style="color: var(--text-medium); margin-bottom: 1.5rem; line-height: 1.6;">Provide warm, nutritious meals to elderly residents in assisted living facilities.</p>
+                    <div style="background: #e0e0e0; height: 8px; border-radius: 4px; margin-bottom: 1rem; overflow: hidden;">
+                        <div style="background: linear-gradient(90deg, #c2185b, #ec407a); height: 100%; width: 82%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                        <span style="color: var(--text-medium); font-size: 0.95rem;"><strong style="color: var(--text-dark);">3,567</strong> meals shared</span>
+                        <span style="color: var(--text-medium); font-size: 0.95rem;"><strong style="color: var(--text-dark);">82%</strong> complete</span>
+                    </div>
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('donate') }}" class="btn-primary" style="width: 100%; text-align: center; display: block;">Donate Now</a>
+                    {% else %}
+                    <a href="{{ url_for('signup') }}" class="btn-primary" style="width: 100%; text-align: center; display: block;">Donate Now</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Frugra -->
+<section style="background: linear-gradient(135deg, var(--primary-green), var(--primary-light)); padding: 6rem 0; color: white;">
+    <div class="container">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 4rem;">
+            <h2 style="font-size: 3rem; font-weight: 800; color: white; margin-bottom: 1rem;">Why Frugra?</h2>
+            <p style="font-size: 1.2rem; color: rgba(255, 255, 255, 0.95); line-height: 1.7;">We're more than just a platform. We're a movement to end food waste and hunger.</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem;">
+            <div style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 2.5rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                <div style="font-size: 3rem; margin-bottom: 1.5rem;">✓</div>
+                <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: white;">100% Transparent</h3>
+                <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6;">Track exactly where your food goes and see the real-time impact you're making in your community.</p>
+            </div>
+            
+            <div style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 2.5rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                <div style="font-size: 3rem; margin-bottom: 1.5rem;">⚡</div>
+                <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: white;">Instant Impact</h3>
+                <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6;">Your donations are matched with recipients immediately. No delays, no middlemen.</p>
+            </div>
+            
+            <div style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 2.5rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                <div style="font-size: 3rem; margin-bottom: 1.5rem;">🌍</div>
+                <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: white;">Eco-Friendly</h3>
+                <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6;">Every meal shared reduces carbon footprint and helps build a sustainable future for all.</p>
+            </div>
+            
+            <div style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 2.5rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                <div style="font-size: 3rem; margin-bottom: 1.5rem;">🎁</div>
+                <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: white;">Rewarding</h3>
+                <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6;">Earn carbon credits, exclusive coupons, and recognition for your contributions.</p>
+            </div>
+            
+            <div style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 2.5rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                <div style="font-size: 3rem; margin-bottom: 1.5rem;">🤝</div>
+                <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: white;">Community Network</h3>
+                <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6;">Join a thriving network of restaurants, individuals, and organizations working together to end hunger.</p>
+            </div>
+            
+            <div style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 2.5rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                <div style="font-size: 3rem; margin-bottom: 1.5rem;">🛡️</div>
+                <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: white;">Verified Partners</h3>
+                <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6;">All recipients are verified shelters, NGOs, and community organizations ensuring your food reaches those who need it most.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section style="padding: 6rem 0; background: var(--bg-light);">
+    <div class="container">
+        <div style="background: white; border-radius: 24px; padding: 4rem; text-align: center; box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12); max-width: 900px; margin: 0 auto;">
+            <div style="font-size: 4rem; margin-bottom: 1.5rem;">🌟</div>
+            <h2 style="font-size: 2.8rem; font-weight: 800; color: var(--text-dark); margin-bottom: 1rem;">Ready to Make a Difference?</h2>
+            <p style="font-size: 1.2rem; color: var(--text-medium); margin-bottom: 2.5rem; line-height: 1.7; max-width: 600px; margin-left: auto; margin-right: auto;">Join thousands of donors who are fighting food waste and feeding communities. Start your impact journey today.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('signup') }}" class="btn-primary" style="font-size: 1.2rem; padding: 1.25rem 3rem;">
+                    Get Started Free
+                </a>
+                <a href="{{ url_for('login') }}" class="btn-secondary" style="font-size: 1.2rem; padding: 1.25rem 3rem;">
+                    Sign In
+                </a>
+                {% else %}
+                <a href="{{ url_for('donate') }}" class="btn-primary" style="font-size: 1.2rem; padding: 1.25rem 3rem;">
+                    Share Food Now
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Improve text clarity and contrast throughout the page */
+
+/* Stats section - much better contrast and readability */
+[style*="background: white"] {
+    background: #ffffff !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-theme="dark"] [style*="background: white"] {
+    background: #2d2d2d !important;
+}
+
+/* Stats numbers - make them pop */
+[style*="font-size: 3.5rem"] {
+    font-weight: 900 !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Stats labels - darker and bolder */
+[style*="background: white"] div[style*="color: var(--text-medium)"] {
+    color: #1a1a1a !important;
+    font-weight: 700 !important;
+    font-size: 1.15rem !important;
+}
+
+[style*="background: white"] div[style*="color: var(--text-light)"] {
+    color: #555555 !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+}
+
+/* Section headings - much darker and bolder */
+h2[style*="color: var(--text-dark)"] {
+    color: #0d0d0d !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+h3[style*="color: var(--text-dark)"] {
+    color: #0d0d0d !important;
+    font-weight: 800 !important;
+}
+
+/* Paragraph text - much better readability */
+p[style*="color: var(--text-medium)"] {
+    color: #2d2d2d !important;
+    font-weight: 600 !important;
+    line-height: 1.8 !important;
+    font-size: 1.05rem !important;
+}
+
+/* Section backgrounds - better contrast */
+[style*="background: var(--bg-light)"] {
+    background: #f5f5f5 !important;
+}
+
+[data-theme="dark"] [style*="background: var(--bg-light)"] {
+    background: #1a1a1a !important;
+}
+
+/* Card content - much improved contrast */
+.card {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+.card h3 {
+    color: #0d0d0d !important;
+    font-weight: 800 !important;
+    font-size: 1.7rem !important;
+}
+
+.card p {
+    color: #2d2d2d !important;
+    font-weight: 600 !important;
+    line-height: 1.8 !important;
+    font-size: 1.05rem !important;
+}
+
+.card strong {
+    color: #0d0d0d !important;
+    font-weight: 800 !important;
+}
+
+/* Progress bar labels */
+.card span[style*="color: var(--text-medium)"] {
+    color: #2d2d2d !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+}
+
+/* Progress bars - more visible */
+[style*="background: #e0e0e0"] {
+    background: #d0d0d0 !important;
+}
+
+/* CTA section - maximum readability */
+[style*="background: white"] h2 {
+    color: #0d0d0d !important;
+    font-weight: 900 !important;
+}
+
+[style*="background: white"] p {
+    color: #2d2d2d !important;
+    font-weight: 600 !important;
+    font-size: 1.15rem !important;
+}
+
+/* "How It Works" section improvements */
+.section h3 {
+    color: #0d0d0d !important;
+    font-weight: 800 !important;
+}
+
+.section p {
+    color: #2d2d2d !important;
+    font-weight: 600 !important;
+    font-size: 1.05rem !important;
+}
+
+/* Dark mode support - enhanced and fixed */
+[data-theme="dark"] h2[style*="color: var(--text-dark)"],
+[data-theme="dark"] h3[style*="color: var(--text-dark)"] {
+    color: #f5f5f5 !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .section h2,
+[data-theme="dark"] .section h3 {
+    color: #f5f5f5 !important;
+}
+
+[data-theme="dark"] p[style*="color: var(--text-medium)"] {
+    color: #d0d0d0 !important;
+}
+
+[data-theme="dark"] .section p {
+    color: #d0d0d0 !important;
+}
+
+/* Dark mode - cards (handled by JavaScript for inline styles) */
+[data-theme="dark"] .card {
+    background: #2d2d2d !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Dark mode - stats section and all white backgrounds */
+[data-theme="dark"] [style*="background: white"]:not([style*="gradient"]) {
+    background: #2d2d2d !important;
+}
+
+[data-theme="dark"] section[style*="padding"][style*="background: white"] {
+    background: #2d2d2d !important;
+}
+
+/* Dark mode - section backgrounds - comprehensive */
+[data-theme="dark"] section[style*="background: var(--bg-light)"],
+[data-theme="dark"] section[style*="background: #f5f5f5"],
+[data-theme="dark"] [style*="background: var(--bg-light)"],
+[data-theme="dark"] [style*="background: #f5f5f5"] {
+    background: #1a1a1a !important;
+}
+
+/* Dark mode - white sections */
+[data-theme="dark"] section[style*="background: white"] {
+    background: #2d2d2d !important;
+}
+
+/* Dark mode - CTA and white divs */
+[data-theme="dark"] div[style*="background: white"] {
+    background: #2d2d2d !important;
+}
+
+/* Dark mode - progress bars */
+[data-theme="dark"] [style*="background: #d0d0d0"],
+[data-theme="dark"] [style*="background: #e0e0e0"] {
+    background: #404040 !important;
+}
+
+/* Dark mode - badges remain visible */
+[data-theme="dark"] [style*="background: #ffcdd2"],
+[data-theme="dark"] [style*="background: #bbdefb"],
+[data-theme="dark"] [style*="background: #e1bee7"] {
+    opacity: 0.9;
+    filter: brightness(0.9);
+}
+
+/* Dark mode - ensure all card gradients stay visible */
+[data-theme="dark"] [style*="background: linear-gradient(135deg, #e8f5e9"],
+[data-theme="dark"] [style*="background: linear-gradient(135deg, #fff3e0"],
+[data-theme="dark"] [style*="background: linear-gradient(135deg, #fce4ec"] {
+    filter: brightness(0.7) saturate(0.8);
+}
+
+/* Dark mode - icon circles remain visible */
+[data-theme="dark"] [style*="border-radius: 50%"][style*="background: linear-gradient"] {
+    opacity: 0.95;
+}
+
+/* Improve badge readability - much bolder */
+[style*="background: #ffebee"] {
+    background: #ffcdd2 !important;
+    color: #c62828 !important;
+    font-weight: 800 !important;
+    font-size: 0.9rem !important;
+    padding: 0.5rem 1.2rem !important;
+    letter-spacing: 0.5px;
+}
+
+[style*="background: #e3f2fd"] {
+    background: #bbdefb !important;
+    color: #1565c0 !important;
+    font-weight: 800 !important;
+    font-size: 0.9rem !important;
+    padding: 0.5rem 1.2rem !important;
+    letter-spacing: 0.5px;
+}
+
+[style*="background: #f3e5f5"] {
+    background: #e1bee7 !important;
+    color: #6a1b9a !important;
+    font-weight: 800 !important;
+    font-size: 0.9rem !important;
+    padding: 0.5rem 1.2rem !important;
+    letter-spacing: 0.5px;
+}
+
+/* Hero section - maximum text readability */
+.hero h1,
+[style*="Fight Food Waste"] {
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+    color: #ffffff !important;
+}
+
+/* Hero paragraph */
+[style*="color: rgba(255, 255, 255, 0.95)"] {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+    font-weight: 600 !important;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem !important;
+    }
+    
+    h2 {
+        font-size: 2rem !important;
+    }
+    
+    h3 {
+        font-size: 1.4rem !important;
+    }
+    
+    p {
+        font-size: 1rem !important;
+    }
+}
+
+/* Ensure all text elements have proper contrast */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Additional clarity improvements */
+.container {
+    max-width: 1200px;
+}
+
+/* Section spacing for better visual separation */
+section {
+    position: relative;
+}
+
+section + section {
+    margin-top: 0 !important;
+}
+
+/* Button improvements */
+.btn-primary,
+.btn-secondary {
+    font-weight: 700 !important;
+    letter-spacing: 0.3px;
+    text-transform: none;
+}
+
+/* Ensure icon circles are visible */
+[style*="border-radius: 50%"] {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Better link visibility in cards */
+.card a {
+    font-weight: 700 !important;
+}
+</style>
+{% endblock %}

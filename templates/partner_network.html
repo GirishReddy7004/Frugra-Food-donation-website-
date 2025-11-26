@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 4rem 0;">
+    <div style="max-width: 900px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h1 style="font-size: 3rem; font-weight: 800; color: var(--text-dark);">🤝 Our Partner Network</h1>
+            <p style="font-size: 1.2rem; color: var(--text-medium);">Connect with verified organizations in your community that are helping to distribute food to those in need.</p>
+        </div>
+
+        <div style="background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                
+                <div style="background: #f9f9f9; border-radius: 12px; padding: 2rem; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🏛️</div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">City Food Bank</h3>
+                    <p style="color: var(--text-medium); margin-bottom: 1rem;">Serving the downtown area for over 20 years.</p>
+                    <a href="{{ url_for('city_food_bank') }}" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Learn More →</a>
+                </div>
+
+                <div style="background: #f9f9f9; border-radius: 12px; padding: 2rem; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">❤️</div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Community Helpers</h3>
+                    <p style="color: var(--text-medium); margin-bottom: 1rem;">A network of volunteers delivering meals to the elderly.</p>
+                    <a href="{{ url_for('community_helpers') }}" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Learn More →</a>
+                </div>
+
+                <div style="background: #f9f9f9; border-radius: 12px; padding: 2rem; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🏡</div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">The Hope Shelter</h3>
+                    <p style="color: var(--text-medium); margin-bottom: 1rem;">Providing shelter and warm meals for the homeless.</p>
+                    <a href="{{ url_for('hope_shelter') }}" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Learn More →</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,697 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .ai-page-wrapper {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+        min-height: 100vh;
+        padding: 3rem 0 4rem;
+    }
+    
+    .ai-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+        animation: fadeInDown 0.6s ease-out;
+    }
+    
+    .ai-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #4CAF50, #81C784);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.8rem;
+        box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+        animation: pulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+    
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .ai-title {
+        margin: 0;
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #2E7D32, #4CAF50);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .ai-subtitle {
+        margin: 0.5rem 0 0;
+        color: #546E7A;
+        font-size: 1.05rem;
+        line-height: 1.6;
+        max-width: 600px;
+    }
+    
+    .search-card {
+        background: white;
+        border-radius: 24px;
+        padding: 2rem;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        margin-bottom: 2.5rem;
+        animation: fadeInUp 0.6s ease-out 0.2s both;
+        border: 1px solid rgba(76, 175, 80, 0.1);
+    }
+    
+    .search-label {
+        font-weight: 700;
+        color: #2E7D32;
+        font-size: 1.1rem;
+        margin-bottom: 0.75rem;
+        display: block;
+    }
+    
+    .search-input {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        border-radius: 16px;
+        border: 2px solid #E0E0E0;
+        font-size: 1.05rem;
+        transition: all 0.3s ease;
+        outline: none;
+    }
+    
+    .search-input:focus {
+        border-color: #4CAF50;
+        box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    .button-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1.25rem;
+    }
+    
+    .btn-primary-custom {
+        padding: 0.875rem 2rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1rem;
+        background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        color: white;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    }
+    
+    .btn-primary-custom:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    }
+    
+    .btn-secondary-custom {
+        padding: 0.875rem 2rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1rem;
+        background: white;
+        color: #4CAF50;
+        border: 2px solid #4CAF50;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .btn-secondary-custom:hover {
+        background: #4CAF50;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    }
+    
+    .example-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        align-items: center;
+    }
+    
+    .chip-label {
+        font-weight: 600;
+        color: #546E7A;
+        font-size: 0.9rem;
+    }
+    
+    .example-chip {
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        background: linear-gradient(135deg, #E8F5E9, #F1F8E9);
+        color: #2E7D32;
+        border: none;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .example-chip:hover {
+        background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+    }
+    
+    .content-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+        gap: 2rem;
+        align-items: flex-start;
+        animation: fadeInUp 0.6s ease-out 0.4s both;
+    }
+    
+    @media (max-width: 968px) {
+        .content-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    .result-card {
+        background: white;
+        border-radius: 24px;
+        padding: 2rem;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        border: 1px solid rgba(76, 175, 80, 0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .result-card:hover {
+        box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+        transform: translateY(-4px);
+    }
+    
+    .result-title {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #2E7D32;
+        margin: 0 0 1rem;
+    }
+    
+    .badge-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .badge {
+        padding: 0.4rem 0.9rem;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, #E8F5E9, #F1F8E9);
+        color: #2E7D32;
+    }
+    
+    .ingredient-btn {
+        width: 100%;
+        text-align: left;
+        border: none;
+        background: linear-gradient(135deg, #F1F8E9, #E8F5E9);
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        color: #2E7D32;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        border: 2px solid transparent;
+    }
+    
+    .ingredient-btn:hover {
+        background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        color: white;
+        transform: translateX(8px);
+        border-color: #4CAF50;
+        box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    }
+    
+    .video-card {
+        background: white;
+        border-radius: 24px;
+        padding: 1.5rem;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        border: 1px solid rgba(76, 175, 80, 0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .video-card:hover {
+        box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+        transform: translateY(-4px);
+    }
+    
+    .video-link {
+        color: #4CAF50;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+    
+    .video-link:hover {
+        color: #2E7D32;
+        transform: translateX(4px);
+    }
+    
+    .image-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    
+    .image-item {
+        border-radius: 16px;
+        overflow: hidden;
+        background: #F5F5F5;
+        min-height: 160px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    
+    .image-item:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    
+    .image-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    
+    .map-section {
+        background: white;
+        border-radius: 24px;
+        padding: 2rem;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        margin-top: 2.5rem;
+        border: 1px solid rgba(76, 175, 80, 0.1);
+        animation: fadeInUp 0.6s ease-out 0.6s both;
+    }
+    
+    .map-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .map-title {
+        margin: 0;
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #2E7D32;
+    }
+    
+    .map-container {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        border: 2px solid #E0E0E0;
+        min-height: 280px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    
+    .info-section {
+        margin-top: 3rem;
+        animation: fadeInUp 0.6s ease-out 0.8s both;
+    }
+    
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .info-card {
+        background: white;
+        border-radius: 20px;
+        padding: 1.75rem;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        border: 1px solid rgba(76, 175, 80, 0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .info-card:hover {
+        box-shadow: 0 10px 28px rgba(0,0,0,0.1);
+        transform: translateY(-4px);
+        border-color: #4CAF50;
+    }
+    
+    .info-card h3 {
+        margin: 0 0 0.75rem;
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #2E7D32;
+    }
+    
+    .empty-state {
+        background: white;
+        border-radius: 24px;
+        padding: 3rem 2rem;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        text-align: center;
+        color: #546E7A;
+    }
+    
+    .empty-state-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0.6;
+    }
+</style>
+
+<section class="ai-page-wrapper">
+    <div class="container">
+        <!-- Header -->
+        <div class="ai-header">
+            <div class="ai-avatar">🍲</div>
+            <div>
+                <h1 class="ai-title">Frugra AI Kitchen</h1>
+                <p class="ai-subtitle">
+                    Get instant recipes with ingredients, steps, nutrition tips, videos and nearby shops—all powered by AI.
+                </p>
+            </div>
+        </div>
+
+        <!-- Search Form -->
+        <form method="POST" action="{{ url_for('ai_helper') }}" class="search-card">
+            <label class="search-label">What would you like to cook today?</label>
+            <input 
+                type="text" 
+                name="food_name" 
+                class="search-input"
+                placeholder="e.g., Veg biryani, Oats bowl, Grilled chicken" 
+                value="{{ food_name or '' }}"
+                autocomplete="off"
+            >
+            
+            <div class="button-group">
+                <button type="submit" name="mode" value="regular" class="btn-primary-custom">
+                    ✨ Ask AI
+                </button>
+                <a href="{{ url_for('gym_ai') }}" class="btn-secondary-custom">
+                    <span>🏋️</span>
+                    <span>Gym Mode</span>
+                </a>
+            </div>
+            
+            <div class="example-chips">
+                <span class="chip-label">Try:</span>
+                <button type="button" class="example-chip ai-example-chip" data-example="Veg biryani">Veg biryani</button>
+                <button type="button" class="example-chip ai-example-chip" data-example="Oats bowl with fruits">Oats bowl</button>
+                <button type="button" class="example-chip ai-example-chip" data-example="High protein chicken salad">Gym salad</button>
+                <button type="button" class="example-chip ai-example-chip" data-example="Paneer tikka (low oil)">Paneer tikka</button>
+            </div>
+        </form>
+
+        <!-- Results Grid -->
+        <div class="content-grid">
+            <!-- AI Result -->
+            <div>
+                {% if ai_result %}
+                <div class="result-card">
+                    <h2 class="result-title">
+                        {{ 'Gym-friendly plan for ' + food_name if mode == 'gym' else 'AI plan for ' + food_name }}
+                    </h2>
+                    
+                    <div class="badge-group">
+                        <span class="badge">{{ 'Gym' if mode == 'gym' else 'Normal' }} Mode</span>
+                        <span class="badge">{{ 'High protein & fitness' if mode == 'gym' else 'Taste & comfort' }}</span>
+                        <span class="badge">⏱️ 20-40 min</span>
+                    </div>
+                    
+                    <div style="color: #546E7A; line-height: 1.8; white-space: pre-wrap; margin-bottom: 1.5rem;">
+                        {{ ai_result }}
+                    </div>
+
+                    {% if ingredients %}
+                    <div style="margin-top: 2rem;">
+                        <h3 style="margin: 0 0 0.75rem; font-size: 1.2rem; font-weight: 800; color: #2E7D32;">🛒 Ingredients</h3>
+                        <p style="margin: 0 0 1rem; font-size: 0.9rem; color: #78909C;">Click to search on Blinkit or view on map</p>
+                        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
+                            {% for item in ingredients %}
+                            <li>
+                                <button type="button" class="ingredient-item ingredient-btn" data-ingredient="{{ item }}">
+                                    {{ item }}
+                                </button>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    {% if steps %}
+                    <div style="margin-top: 2rem;">
+                        <h3 style="margin: 0 0 0.75rem; font-size: 1.2rem; font-weight: 800; color: #2E7D32;">👨‍🍳 Steps</h3>
+                        <ol style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem; color: #546E7A; display: flex; flex-direction: column; gap: 0.75rem; line-height: 1.7;">
+                            {% for s in steps %}
+                            <li style="padding-left: 0.5rem;">{{ s }}</li>
+                            {% endfor %}
+                        </ol>
+                    </div>
+                    {% endif %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">🍳</div>
+                    <h3 style="margin: 0 0 0.5rem; color: #2E7D32;">Ready to cook something delicious?</h3>
+                    <p style="margin: 0; color: #78909C;">
+                        Type any dish above and let AI guide you with ingredients, steps, videos and nearby shops!
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Videos & Images -->
+            <div>
+                {% if youtube_query %}
+                <div class="video-card">
+                    <h3 style="font-size: 1.2rem; font-weight: 800; margin: 0 0 0.75rem; color: #2E7D32;">
+                        🎥 Video guide
+                    </h3>
+                    <p style="margin: 0.5rem 0 1rem; font-size: 0.9rem; color: #78909C;">
+                        Watch step-by-step tutorials{% if mode == 'gym' %} with gym-friendly focus{% endif %}
+                    </p>
+                    <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.9rem; color: #546E7A; display: flex; flex-direction: column; gap: 0.75rem;">
+                        <li><a href="https://www.youtube.com/results?search_query={{ youtube_query }}" target="_blank" rel="noopener noreferrer" class="video-link">Basic {{ food_name }} recipe →</a></li>
+                        <li><a href="https://www.youtube.com/results?search_query={{ youtube_query }}+step+by+step" target="_blank" rel="noopener noreferrer" class="video-link">Step-by-step guide →</a></li>
+                        {% if mode == 'gym' %}
+                        <li><a href="https://www.youtube.com/results?search_query={{ youtube_query }}+high+protein" target="_blank" rel="noopener noreferrer" class="video-link">High-protein version →</a></li>
+                        {% endif %}
+                    </ul>
+
+                    {% if food_name %}
+                    <div style="margin-top: 1.5rem;">
+                        <p style="margin: 0 0 1rem; font-size: 1rem; font-weight: 600; color: #2E7D32;">📸 Image Gallery</p>
+                        <div class="image-grid" id="foodImagesGrid">
+                            <div class="image-item">
+                                <img src="https://loremflickr.com/400/300/{{ food_name | replace(' ', ',') }},food" alt="{{ food_name }} image 1" loading="lazy" onerror="this.src='https://loremflickr.com/400/300/food,delicious'">
+                            </div>
+                            <div class="image-item">
+                                <img src="https://loremflickr.com/400/300/{{ food_name | replace(' ', ',') }},recipe" alt="{{ food_name }} image 2" loading="lazy" onerror="this.src='https://loremflickr.com/400/300/meal,cuisine'">
+                            </div>
+                            <div class="image-item">
+                                <img src="https://loremflickr.com/400/300/{{ food_name | replace(' ', ',') }},dish" alt="{{ food_name }} image 3" loading="lazy" onerror="this.src='https://loremflickr.com/400/300/dinner,restaurant'">
+                            </div>
+                            <div class="image-item">
+                                <img src="https://loremflickr.com/400/300/{{ food_name | replace(' ', ',') }},cooking" alt="{{ food_name }} image 4" loading="lazy" onerror="this.src='https://loremflickr.com/400/300/kitchen,chef'">
+                            </div>
+                            <div class="image-item">
+                                <img src="https://loremflickr.com/400/300/{{ food_name | replace(' ', ',') }},meal" alt="{{ food_name }} image 5" loading="lazy" onerror="this.src='https://loremflickr.com/400/300/tasty,food'">
+                            </div>
+                            <div class="image-item">
+                                <img src="https://loremflickr.com/400/300/{{ food_name | replace(' ', ',') }},cuisine" alt="{{ food_name }} image 6" loading="lazy" onerror="this.src='https://loremflickr.com/400/300/gourmet,plate'">
+                            </div>
+                            <div class="image-item">
+                                <img src="https://loremflickr.com/400/300/{{ food_name | replace(' ', ',') }},delicious" alt="{{ food_name }} image 7" loading="lazy" onerror="this.src='https://loremflickr.com/400/300/restaurant,dining'">
+                            </div>
+                            <div class="image-item">
+                                <img src="https://loremflickr.com/400/300/{{ food_name | replace(' ', ',') }},homemade" alt="{{ food_name }} image 8" loading="lazy" onerror="this.src='https://loremflickr.com/400/300/fresh,ingredients'">
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">📺</div>
+                    <p style="margin: 0; color: #78909C;">
+                        Video guides will appear here after you search for a dish
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="map-header">
+                <h3 class="map-title">🗺️ Nearby shops & markets</h3>
+                <span style="font-size: 0.9rem; color: #78909C;">
+                    Find grocery stores and markets near you
+                </span>
+            </div>
+            <div class="map-container">
+                <iframe id="shopsMap" style="border: 0; width: 100%; height: 340px; border-radius: 18px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>💡 How it works</h3>
+                    <p style="margin: 0 0 0.75rem; font-size: 0.95rem; color: #546E7A; line-height: 1.6;">
+                        Get instant AI-powered cooking guidance
+                    </p>
+                    <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; color: #546E7A; list-style: disc; line-height: 1.7;">
+                        <li>Type any dish name</li>
+                        <li>Get ingredients & steps instantly</li>
+                        <li>Watch video tutorials</li>
+                        <li>Find nearby shops on the map</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>🏋️ Normal vs Gym mode</h3>
+                    <p style="margin: 0; font-size: 0.95rem; color: #546E7A; line-height: 1.7;">
+                        <strong style="color: #2E7D32;">Normal mode:</strong> Focuses on taste and home-style cooking with balanced everyday meals.<br><br>
+                        <strong style="color: #2E7D32;">Gym mode:</strong> High-protein, lower-oil options aligned with fitness goals.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>⚠️ Health & safety</h3>
+                    <p style="margin: 0; font-size: 0.95rem; color: #546E7A; line-height: 1.7;">
+                        AI provides general suggestions only. Always:
+                    </p>
+                    <ul style="margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.95rem; color: #546E7A; list-style: disc; line-height: 1.7;">
+                        <li>Follow medical advice for health conditions</li>
+                        <li>Check for food allergies</li>
+                        <li>Handle food safely</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var mapFrame = document.getElementById('shopsMap');
+        if (!mapFrame) return;
+
+        var currentLat = null;
+        var currentLng = null;
+        var blinkitSearchBase = 'https://blinkit.com/s/?q=';
+
+        function setFallbackMap(queryText) {
+            var q = queryText || 'grocery store, market, bazaar near me';
+            mapFrame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(q) + '&z=12&output=embed';
+        }
+
+        function setMapForIngredient(ingredient) {
+            if (!ingredient) {
+                setFallbackMap();
+                return;
+            }
+            var baseQuery = ingredient + ' grocery store, supermarket, bazaar';
+            if (currentLat !== null && currentLng !== null) {
+                var url = 'https://www.google.com/maps?q=' + encodeURIComponent(baseQuery) + '&ll=' + currentLat + ',' + currentLng + '&z=14&output=embed';
+                mapFrame.src = url;
+            } else {
+                setFallbackMap(baseQuery + ' near me');
+            }
+        }
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                currentLat = position.coords.latitude;
+                currentLng = position.coords.longitude;
+                var query = encodeURIComponent('grocery store, market, bazaar');
+                var url = 'https://www.google.com/maps?q=' + query + '&ll=' + currentLat + ',' + currentLng + '&z=14&output=embed';
+                mapFrame.src = url;
+            }, function(error) {
+                setFallbackMap();
+            }, {
+                enableHighAccuracy: false,
+                timeout: 8000,
+                maximumAge: 600000
+            });
+        } else {
+            setFallbackMap();
+        }
+
+        var foodInput = document.querySelector('input[name="food_name"]');
+        var exampleChips = document.querySelectorAll('.ai-example-chip');
+        if (foodInput && exampleChips.length) {
+            exampleChips.forEach(function(chip) {
+                chip.addEventListener('click', function() {
+                    var value = this.getAttribute('data-example') || '';
+                    foodInput.value = value;
+                    foodInput.focus();
+                });
+            });
+        }
+
+        var ingredientButtons = document.querySelectorAll('.ingredient-item');
+        if (ingredientButtons.length) {
+            ingredientButtons.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var ing = this.getAttribute('data-ingredient');
+                    if (ing) {
+                        var blinkitUrl = blinkitSearchBase + encodeURIComponent(ing);
+                        window.open(blinkitUrl, '_blank');
+                    }
+                    setMapForIngredient(ing);
+                });
+            });
+        }
+    });
+</script>
+{% endblock %}

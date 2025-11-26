@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 4rem 0;">
+    <div style="max-width: 900px; margin: 0 auto;">
+        <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark); margin-bottom: 1rem;">❤️ Community Helpers</h1>
+        <p style="font-size: 1.05rem; color: var(--text-medium); margin-bottom: 2rem;">
+            Community Helpers is a volunteer‑run network focused on delivering ready‑to‑eat meals
+            to elderly and mobility‑impaired people who cannot easily reach collection centers.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem;">
+            <div style="background:#f9f9f9; border-radius: 12px; padding: 1.75rem;">
+                <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 0.75rem;">Focus areas</h2>
+                <ul style="padding-left: 1.2rem; color: var(--text-medium); line-height: 1.7;">
+                    <li>Home delivery of meals to seniors living alone.</li>
+                    <li>Support for people with disabilities or chronic illness.</li>
+                    <li>Emergency drop‑offs during heatwaves, floods, or lockdowns.</li>
+                </ul>
+            </div>
+
+            <div style="background:#f9f9f9; border-radius: 12px; padding: 1.75rem;">
+                <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 0.75rem;">How Frugra supports them</h2>
+                <ul style="padding-left: 1.2rem; color: var(--text-medium); line-height: 1.7;">
+                    <li>Volunteers see a map of nearby donations suitable for same‑day delivery.</li>
+                    <li>Smaller, ready‑to‑eat portions are prioritized for this partner.</li>
+                    <li>Route planning is simplified using pickup and drop‑off time windows.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="margin-top: 2.5rem; background:#f5f5f5; border-radius: 12px; padding: 1.75rem;">
+            <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.75rem;">When to choose Community Helpers</h2>
+            <p style="color: var(--text-medium); line-height: 1.7;">
+                Choose this partner when you have <strong>individual meal boxes</strong>,
+                <strong>ready‑to‑eat dishes</strong>, or food that needs to reach people who
+                <strong>cannot travel</strong> to collect it themselves.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

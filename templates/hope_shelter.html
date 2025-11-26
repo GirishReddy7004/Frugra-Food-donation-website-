@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 4rem 0;">
+    <div style="max-width: 900px; margin: 0 auto;">
+        <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark); margin-bottom: 1rem;">🏡 The Hope Shelter</h1>
+        <p style="font-size: 1.05rem; color: var(--text-medium); margin-bottom: 2rem;">
+            The Hope Shelter provides safe overnight accommodation and daily meals for
+            individuals and families experiencing homelessness.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem;">
+            <div style="background:#f9f9f9; border-radius: 12px; padding: 1.75rem;">
+                <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 0.75rem;">Shelter services</h2>
+                <ul style="padding-left: 1.2rem; color: var(--text-medium); line-height: 1.7;">
+                    <li>Hot dinners and simple breakfasts served every day.</li>
+                    <li>Safe sleeping space for individuals and small families.</li>
+                    <li>Access to basic hygiene supplies and support staff.</li>
+                </ul>
+            </div>
+
+            <div style="background:#f9f9f9; border-radius: 12px; padding: 1.75rem;">
+                <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 0.75rem;">How your donations help</h2>
+                <ul style="padding-left: 1.2rem; color: var(--text-medium); line-height: 1.7;">
+                    <li>Large trays of cooked food can be served in the evening meal service.</li>
+                    <li>Bread, rice, and staples are used to extend their kitchen stock.</li>
+                    <li>Seasonal items (soups, blankets funded via coupons) support people in extreme weather.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="margin-top: 2.5rem; background:#f5f5f5; border-radius: 12px; padding: 1.75rem;">
+            <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.75rem;">When to choose The Hope Shelter</h2>
+            <p style="color: var(--text-medium); line-height: 1.7;">
+                Select this partner when you have <strong>family‑size portions</strong>,
+                <strong>bulk cooked meals</strong>, or donations that are best served in a
+                <strong>community kitchen setting</strong>.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

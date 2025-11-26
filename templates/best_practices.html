@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 4rem 0;">
+    <div style="max-width: 900px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h1 style="font-size: 3rem; font-weight: 800; color: var(--text-dark);">📝 Best Practices for Food Donation</h1>
+            <p style="font-size: 1.2rem; color: var(--text-medium);">Ensure your donations are safe, helpful, and handled with care by following these guidelines.</p>
+        </div>
+
+        <div style="background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+            
+            <div style="margin-bottom: 2.5rem;">
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--primary-green); margin-bottom: 1rem;">✅ What to Donate</h3>
+                <ul style="list-style-type: '✓ '; padding-left: 1.5rem; font-size: 1.1rem; color: var(--text-dark); line-height: 1.8;">
+                    <li><b>Non-perishable items:</b> Canned goods, pasta, rice, beans, and grains are excellent choices.</li>
+                    <li><b>Fresh produce:</b> Fruits and vegetables that are not bruised or spoiled.</li>
+                    <li><b>Packaged meals:</b> Sealed and un-opened meals from restaurants or homes.</li>
+                    <li><b>Baked goods:</b> Bread, pastries, and other baked items that are still fresh.</li>
+                </ul>
+            </div>
+
+            <div style="margin-bottom: 2.5rem;">
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--accent-orange); margin-bottom: 1rem;">❌ What to Avoid</h3>
+                <ul style="list-style-type: '✗ '; padding-left: 1.5rem; font-size: 1.1rem; color: var(--text-dark); line-height: 1.8;">
+                    <li><b>Opened or used items:</b> For safety, only donate food that has not been opened.</li>
+                    <li><b>Spoiled or expired food:</b> Always check the expiry date and condition of the food.</li>
+                    <li><b>Alcohol:</b> Do not donate any alcoholic beverages.</li>
+                    <li><b>Homemade canned goods:</b> Due to safety regulations, these cannot be accepted.</li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 style="font-size: 1.8rem; font-weight: 700; color: #1976d2; margin-bottom: 1rem;">📦 Packaging & Handling Tips</h3>
+                <ul style="list-style-type: '→ '; padding-left: 1.5rem; font-size: 1.1rem; color: var(--text-dark); line-height: 1.8;">
+                    <li><b>Label everything:</b> Clearly label all containers with the food item's name and the date it was prepared.</li>
+                    <li><b>Use sturdy containers:</b> Ensure containers are clean, sealed, and will not leak.</li>
+                    <li><b>Maintain temperature:</b> Keep hot foods hot (above 60°C) and cold foods cold (below 5°C) until donation.</li>
+                    <li><b>Be transparent:</b> If the food contains common allergens (nuts, dairy, gluten), please mention it clearly on the label.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

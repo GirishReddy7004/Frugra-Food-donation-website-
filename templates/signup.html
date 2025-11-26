@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 3rem 0;">
+    <div class="form-container" style="max-width: 520px;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🌟</div>
+            <h2 style="color: var(--primary-green); margin-bottom: 0.5rem; font-size: 2.2rem;">Join the Movement</h2>
+            <p style="color: var(--text-medium); font-size: 1rem;">Start making a difference today</p>
+        </div>
+        
+        <div style="margin-bottom: 2rem; padding: 1.5rem; background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%); border-radius: 0.75rem;">
+            <p style="color: var(--text-dark); font-weight: 600; margin-bottom: 0.75rem; font-size: 0.95rem;">✨ What you'll get:</p>
+            <ul style="margin: 0; padding-left: 1.5rem; color: var(--text-medium); font-size: 0.9rem; line-height: 1.8;">
+                <li>Connect surplus food with those in need</li>
+                <li>Earn rewards and exclusive benefits</li>
+                <li>Track your environmental impact</li>
+                <li>Join a community of changemakers</li>
+            </ul>
+        </div>
+        
+        <form method="POST" action="{{ url_for('signup') }}">
+            <div class="form-group">
+                <label for="username">👤 Username</label>
+                <input type="text" id="username" name="username" placeholder="Choose a username" required>
+            </div>
+            <div class="form-group">
+                <label for="email">📧 Email Address</label>
+                <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">🔒 Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+            </div>
+            <div class="form-group">
+                <label for="user_type">🎯 I am a...</label>
+                <select id="user_type" name="user_type" required>
+                    <option value="" disabled selected>Select your type</option>
+                    <option value="public">🏠 Individual Donor</option>
+                    <option value="restaurant">🍴 Restaurant / Food Business</option>
+                    <option value="organization">🤝 Charity / Organization</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">Create My Account</button>
+        </form>
+        
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-light); text-align: center;">
+            <p style="color: var(--text-medium); margin-bottom: 1rem;">Already have an account?</p>
+            <a href="{{ url_for('login') }}" class="btn-secondary" style="display: inline-block;">Login Here</a>
+        </div>
+        
+        <p style="margin-top: 2rem; text-align: center; color: var(--text-light); font-size: 0.85rem;">By signing up, you agree to help reduce food waste and support your community. 🌍</p>
+    </div>
+</div>
+{% endblock %}

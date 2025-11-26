@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section style="background: linear-gradient(135deg, var(--accent-orange), var(--accent-warm)); padding: 4rem 0 3rem; color: white; position: relative; overflow: hidden;">
+    <!-- Animated Background -->
+    <div style="position: absolute; top: 10%; left: 5%; width: 120px; height: 120px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; animation: float 6s ease-in-out infinite;"></div>
+    <div style="position: absolute; bottom: 15%; right: 10%; width: 150px; height: 150px; background: rgba(255, 255, 255, 0.08); border-radius: 50%; animation: float 8s ease-in-out infinite 2s;"></div>
+    
+    <div class="container" style="position: relative; z-index: 2;">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <div style="font-size: 5rem; margin-bottom: 1rem; animation: pulse 2s ease-in-out infinite;">🎁</div>
+            <h1 style="font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem; color: white; text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);">My Rewards</h1>
+            <p style="font-size: 1.3rem; opacity: 0.95; line-height: 1.6;">Earn amazing rewards for every donation you make. Your generosity deserves recognition!</p>
+        </div>
+        
+        <!-- Stats Cards -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem;">
+            <div style="background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.3); text-align: center;">
+                <div style="font-size: 3rem; font-weight: 900; color: white; margin-bottom: 0.5rem;">{{ user.carbon_credits }}</div>
+                <div style="color: rgba(255, 255, 255, 0.9); font-weight: 600; font-size: 1rem;">Carbon Credits</div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.3); text-align: center;">
+                <div style="font-size: 3rem; font-weight: 900; color: white; margin-bottom: 0.5rem;">{{ coupons|length }}</div>
+                <div style="color: rgba(255, 255, 255, 0.9); font-weight: 600; font-size: 1rem;">Active Coupons</div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.3); text-align: center;">
+                <div style="font-size: 3rem; font-weight: 900; color: white; margin-bottom: 0.5rem;">{{ user.donations|length }}</div>
+                <div style="color: rgba(255, 255, 255, 0.9); font-weight: 600; font-size: 1rem;">Total Donations</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- My Earned Rewards Section -->
+<section style="padding: 4rem 0; background: var(--bg-light);">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark); margin-bottom: 1rem;">🏆 Your Earned Rewards</h2>
+            <p style="font-size: 1.1rem; color: var(--text-medium);">Redeem your rewards and enjoy exclusive benefits</p>
+        </div>
+
+        {% if user.user_type == 'restaurant' %}
+        <!-- Carbon Credits for Restaurants -->
+        <div style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); padding: 3rem; border-radius: 24px; margin-bottom: 3rem; border: 3px solid var(--primary-green); box-shadow: 0 8px 32px rgba(45, 106, 79, 0.15);">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+                <div style="flex: 1; min-width: 300px;">
+                    <div style="display: inline-block; background: var(--primary-green); color: white; padding: 0.5rem 1.25rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;">
+                        🍴 RESTAURANT REWARDS
+                    </div>
+                    <h3 style="font-size: 2.5rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 1rem;">{{ user.carbon_credits }} Carbon Credits</h3>
+                    <p style="font-size: 1.1rem; color: var(--text-medium); line-height: 1.7; margin-bottom: 1.5rem;">Use your carbon credits to offset your restaurant's environmental impact and showcase your commitment to sustainability.</p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn-primary" style="font-size: 1rem; padding: 1rem 2rem;">Redeem Credits</button>
+                        <button class="btn-secondary" style="font-size: 1rem; padding: 1rem 2rem;">View Certificate</button>
+                    </div>
+                </div>
+                <div style="font-size: 8rem; opacity: 0.3;">🌱</div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Coupons Section -->
+        {% if coupons %}
+        <div style="margin-bottom: 3rem;">
+            <h3 style="font-size: 2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
+                <span style="font-size: 2.5rem;">🎟️</span>
+                <span>Your Discount Coupons</span>
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem;">
+                {% for coupon in coupons %}
+                <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); position: relative; border: 3px dashed var(--accent-orange); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 32px rgba(247, 127, 0, 0.25)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 24px rgba(0, 0, 0, 0.12)'">
+                    <!-- Coupon Header -->
+                    <div style="background: linear-gradient(135deg, var(--accent-orange), var(--accent-warm)); padding: 2rem; text-align: center; position: relative;">
+                        <div style="position: absolute; top: 10px; right: 10px; background: white; color: var(--accent-orange); padding: 0.4rem 0.8rem; border-radius: 50px; font-size: 0.75rem; font-weight: 800;">ACTIVE</div>
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎁</div>
+                        <div style="font-size: 2.5rem; font-weight: 900; color: white; margin-bottom: 0.5rem;">{{ coupon.code }}</div>
+                        <div style="color: rgba(255, 255, 255, 0.9); font-weight: 600; font-size: 1rem;">{{ coupon.description }}</div>
+                    </div>
+                    
+                    <!-- Coupon Body -->
+                    <div style="padding: 2rem;">
+                        <div style="background: #fff3e0; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; text-align: center;">
+                            <div style="font-size: 0.85rem; color: #e65100; font-weight: 600; margin-bottom: 0.25rem;">COUPON CODE</div>
+                            <div style="font-size: 1.5rem; font-weight: 800; color: #e65100; letter-spacing: 2px;">{{ coupon.code }}</div>
+                        </div>
+                        
+                        <button class="btn-primary" style="width: 100%; padding: 1rem; font-size: 1rem; font-weight: 700;">
+                            Copy Code & Redeem
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% else %}
+        <div style="background: white; padding: 4rem 2rem; border-radius: 24px; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);">
+            <div style="font-size: 5rem; margin-bottom: 1.5rem; opacity: 0.5;">🎟️</div>
+            <h3 style="font-size: 2rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;">No Coupons Yet</h3>
+            <p style="font-size: 1.1rem; color: var(--text-medium); margin-bottom: 2rem;">Start donating food to earn exclusive discount coupons!</p>
+            <a href="{{ url_for('donate') }}" class="btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem;">Donate Food Now</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Available Rewards Section -->
+<section style="padding: 4rem 0; background: white;">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark); margin-bottom: 1rem;">🌟 Available Rewards</h2>
+            <p style="font-size: 1.1rem; color: var(--text-medium);">Unlock these amazing rewards by donating food</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <!-- Reward Card 1 -->
+            <div style="background: linear-gradient(135deg, #e3f2fd, #bbdefb); padding: 2.5rem; border-radius: 20px; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); border: 2px solid #1976d2;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🍕</div>
+                <h3 style="font-size: 1.6rem; font-weight: 800; color: #0d47a1; margin-bottom: 1rem;">Food Discounts</h3>
+                <p style="color: #1565c0; font-weight: 600; margin-bottom: 1.5rem; line-height: 1.6;">Get 10-20% off at partner restaurants and food outlets</p>
+                <div style="background: white; padding: 1rem; border-radius: 12px; margin-bottom: 1rem;">
+                    <div style="font-size: 0.85rem; color: #1976d2; font-weight: 600;">EARN AFTER</div>
+                    <div style="font-size: 1.8rem; font-weight: 800; color: #0d47a1;">5 Donations</div>
+                </div>
+            </div>
+
+            <!-- Reward Card 2 -->
+            <div style="background: linear-gradient(135deg, #f3e5f5, #e1bee7); padding: 2.5rem; border-radius: 20px; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); border: 2px solid #9c27b0;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🛍️</div>
+                <h3 style="font-size: 1.6rem; font-weight: 800; color: #6a1b9a; margin-bottom: 1rem;">Shopping Vouchers</h3>
+                <p style="color: #7b1fa2; font-weight: 600; margin-bottom: 1.5rem; line-height: 1.6;">Exclusive vouchers for grocery and retail stores</p>
+                <div style="background: white; padding: 1rem; border-radius: 12px; margin-bottom: 1rem;">
+                    <div style="font-size: 0.85rem; color: #9c27b0; font-weight: 600;">EARN AFTER</div>
+                    <div style="font-size: 1.8rem; font-weight: 800; color: #6a1b9a;">10 Donations</div>
+                </div>
+            </div>
+
+            <!-- Reward Card 3 -->
+            <div style="background: linear-gradient(135deg, #fff3e0, #ffe0b2); padding: 2.5rem; border-radius: 20px; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); border: 2px solid var(--accent-orange);">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🏆</div>
+                <h3 style="font-size: 1.6rem; font-weight: 800; color: #e65100; margin-bottom: 1rem;">Premium Benefits</h3>
+                <p style="color: #ef6c00; font-weight: 600; margin-bottom: 1.5rem; line-height: 1.6;">VIP status with priority matching and exclusive perks</p>
+                <div style="background: white; padding: 1rem; border-radius: 12px; margin-bottom: 1rem;">
+                    <div style="font-size: 0.85rem; color: var(--accent-orange); font-weight: 600;">EARN AFTER</div>
+                    <div style="font-size: 1.8rem; font-weight: 800; color: #e65100;">20 Donations</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How to Earn More Section -->
+<section style="padding: 4rem 0; background: linear-gradient(135deg, var(--primary-green), var(--primary-light)); color: white;">
+    <div class="container">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+            <h2 style="font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 1rem;">💡 How to Earn More Rewards</h2>
+            <p style="font-size: 1.1rem; opacity: 0.95; line-height: 1.7;">Follow these simple steps to maximize your rewards</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div style="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.2); text-align: center;">
+                <div style="font-size: 3.5rem; margin-bottom: 1rem;">🍽️</div>
+                <h3 style="font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 0.75rem;">Donate Regularly</h3>
+                <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6;">Share surplus food consistently to earn points faster</p>
+            </div>
+
+            <div style="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.2); text-align: center;">
+                <div style="font-size: 3.5rem; margin-bottom: 1rem;">⭐</div>
+                <h3 style="font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 0.75rem;">Quality Donations</h3>
+                <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6;">Fresh, well-packaged food earns bonus rewards</p>
+            </div>
+
+            <div style="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.2); text-align: center;">
+                <div style="font-size: 3.5rem; margin-bottom: 1rem;">🤝</div>
+                <h3 style="font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 0.75rem;">Refer Friends</h3>
+                <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6;">Invite others and earn bonus credits for each referral</p>
+            </div>
+
+            <div style="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.2); text-align: center;">
+                <div style="font-size: 3.5rem; margin-bottom: 1rem;">🎯</div>
+                <h3 style="font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 0.75rem;">Complete Milestones</h3>
+                <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6;">Unlock special rewards at 10, 25, 50 donations</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section style="padding: 4rem 0; background: var(--bg-light);">
+    <div class="container">
+        <div style="background: white; border-radius: 24px; padding: 4rem; text-align: center; box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12); max-width: 800px; margin: 0 auto;">
+            <div style="font-size: 5rem; margin-bottom: 1.5rem;">🚀</div>
+            <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark); margin-bottom: 1rem;">Start Earning Rewards Today!</h2>
+            <p style="font-size: 1.2rem; color: var(--text-medium); margin-bottom: 2.5rem; line-height: 1.7;">Every donation brings you closer to amazing rewards and makes a real difference in someone's life.</p>
+            <a href="{{ url_for('donate') }}" class="btn-primary" style="font-size: 1.2rem; padding: 1.25rem 3rem;">Donate Food Now</a>
+        </div>
+    </div>
+</section>
+
+<style>
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Dark mode support */
+[data-theme="dark"] section[style*="background: white"] {
+    background: #2d2d2d !important;
+}
+
+[data-theme="dark"] div[style*="background: white"] {
+    background: #2d2d2d !important;
+}
+
+[data-theme="dark"] h2, [data-theme="dark"] h3 {
+    color: #f5f5f5 !important;
+}
+
+[data-theme="dark"] p {
+    color: #d0d0d0 !important;
+}
+</style>
+{% endblock %}

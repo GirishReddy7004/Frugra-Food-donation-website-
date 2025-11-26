@@ -1,0 +1,334 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section style="background: linear-gradient(135deg, var(--accent-orange), var(--accent-warm)); padding: 4rem 0 3rem; color: white; position: relative; overflow: hidden;">
+    <!-- Animated Background -->
+    <div style="position: absolute; top: 10%; left: 5%; width: 120px; height: 120px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; animation: float 6s ease-in-out infinite;"></div>
+    <div style="position: absolute; bottom: 15%; right: 10%; width: 150px; height: 150px; background: rgba(255, 255, 255, 0.08); border-radius: 50%; animation: float 8s ease-in-out infinite 2s;"></div>
+    
+    <div class="container" style="position: relative; z-index: 2;">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <div style="font-size: 5rem; margin-bottom: 1rem; animation: pulse 2s ease-in-out infinite;">🎁</div>
+            <h1 style="font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem; color: white; text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);">My Rewards</h1>
+            <p style="font-size: 1.3rem; opacity: 0.95; line-height: 1.6;">Earn amazing rewards for every donation you make. Your generosity deserves recognition!</p>
+        </div>
+        
+        <!-- Stats Cards -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem;">
+            {% if user.user_type == 'restaurant' %}
+            <div style="background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.3); text-align: center;">
+                <div style="font-size: 3rem; font-weight: 900; color: white; margin-bottom: 0.5rem;">{{ user.carbon_credits }}</div>
+                <div style="color: rgba(255, 255, 255, 0.9); font-weight: 600; font-size: 1rem;">Carbon Credits</div>
+            </div>
+            {% endif %}
+            <div style="background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.3); text-align: center;">
+                <div style="font-size: 3rem; font-weight: 900; color: white; margin-bottom: 0.5rem;">{{ coupons|length }}</div>
+                <div style="color: rgba(255, 255, 255, 0.9); font-weight: 600; font-size: 1rem;">Active Coupons</div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.3); text-align: center;">
+                <div style="font-size: 3rem; font-weight: 900; color: white; margin-bottom: 0.5rem;">{{ user.donations|length }}</div>
+                <div style="color: rgba(255, 255, 255, 0.9); font-weight: 600; font-size: 1rem;">Total Donations</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Current Rewards Section -->
+{% if coupons %}
+<section style="padding: 4rem 0; background: var(--bg-light);">
+    <div class="container">
+        <h3 style="font-size: 2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
+            <span style="font-size: 2.5rem;">🎟️</span>
+            <span>Your Active Coupons</span>
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem;">
+            {% for coupon in coupons %}
+            <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); position: relative; border: 3px dashed var(--accent-orange);">
+                <div style="background: linear-gradient(135deg, var(--accent-orange), var(--accent-warm)); padding: 2rem; text-align: center;">
+                    <div style="font-size: 2.2rem; font-weight: 900; color: white; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;">{{ coupon.code }}</div>
+                </div>
+                <div style="padding: 2rem;">
+                    <p style="color: var(--text-medium); margin-bottom: 1.5rem;">{{ coupon.description }}</p>
+                    <button class="btn-primary copy-coupon-btn" data-code="{{ coupon.code }}" style="width: 100%; padding: 1rem;">Copy Code & Redeem</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Rewards Progression Section -->
+<section style="padding: 4rem 0; background: white;">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark); margin-bottom: 1rem;">🎯 Unlock More Rewards</h2>
+            <p style="font-size: 1.1rem; color: var(--text-medium);">Keep donating to unlock exclusive benefits</p>
+        </div>
+
+        <!-- Progress Overview -->
+        <div style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); padding: 2.5rem; border-radius: 24px; margin-bottom: 3rem; border: 3px solid var(--primary-green);">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h3 style="font-size: 1.8rem; font-weight: 800; color: var(--primary-dark);">Your Progress: {{ user.donations|length }} Donations</h3>
+            </div>
+            <div style="background: white; height: 20px; border-radius: 50px; overflow: hidden;">
+                <div style="height: 100%; background: linear-gradient(90deg, var(--primary-green), var(--primary-light)); width: {{ (user.donations|length / 50 * 100)|int if user.donations|length < 50 else 100 }}%; transition: width 1s ease;"></div>
+            </div>
+        </div>
+
+        <!-- Tier 1: Starter (1 donation) -->
+        {% set tier1_unlocked = user.donations|length >= 1 %}
+        <div style="background: {% if tier1_unlocked %}linear-gradient(135deg, #e8f5e9, #c8e6c9){% else %}#f5f5f5{% endif %}; padding: 2rem; border-radius: 20px; border: 3px solid {% if tier1_unlocked %}var(--primary-green){% else %}#e0e0e0{% endif %}; margin-bottom: 2rem; position: relative;">
+            <div style="position: absolute; top: 20px; right: 20px; background: {% if tier1_unlocked %}var(--primary-green){% else %}#757575{% endif %}; color: white; padding: 0.5rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem;">
+                {% if tier1_unlocked %}✓ UNLOCKED{% else %}🔒 LOCKED{% endif %}
+            </div>
+            <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                <div style="font-size: 5rem; {% if not tier1_unlocked %}opacity: 0.3; filter: grayscale(100%);{% endif %}">🌟</div>
+                <div style="flex: 1;">
+                    <div style="background: {% if tier1_unlocked %}var(--primary-green){% else %}#bdbdbd{% endif %}; color: white; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; display: inline-block; margin-bottom: 1rem;">TIER 1: STARTER</div>
+                    <h3 style="font-size: 1.8rem; font-weight: 800; color: {% if tier1_unlocked %}var(--text-dark){% else %}var(--text-light){% endif %};">Welcome Bonus</h3>
+                    <p style="color: {% if tier1_unlocked %}var(--text-medium){% else %}var(--text-light){% endif %}; margin: 0.5rem 0;">🎁 First coupon • 🏅 Beginner badge</p>
+                    <div style="margin-top: 1rem; font-weight: 700;">Requirement: <span style="color: var(--primary-green);">1 Donation</span></div>
+                    {% if not tier1_unlocked %}
+                    <div style="background: white; padding: 1rem; border-radius: 12px; margin-top: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Progress</span><span>{{ user.donations|length }}/1</span>
+                        </div>
+                        <div style="background: #e0e0e0; height: 8px; border-radius: 50px; overflow: hidden;">
+                            <div style="height: 100%; background: var(--primary-green); width: {{ (user.donations|length / 1 * 100)|int }}%;"></div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Tier 2: Bronze (3 donations) -->
+        {% set tier2_unlocked = user.donations|length >= 3 %}
+        <div style="background: {% if tier2_unlocked %}linear-gradient(135deg, #fff3e0, #ffe0b2){% else %}#f5f5f5{% endif %}; padding: 2rem; border-radius: 20px; border: 3px solid {% if tier2_unlocked %}#ff9800{% else %}#e0e0e0{% endif %}; margin-bottom: 2rem; position: relative;">
+            <div style="position: absolute; top: 20px; right: 20px; background: {% if tier2_unlocked %}#ff9800{% else %}#757575{% endif %}; color: white; padding: 0.5rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem;">
+                {% if tier2_unlocked %}✓ UNLOCKED{% else %}🔒 LOCKED{% endif %}
+            </div>
+            <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                <div style="font-size: 5rem; {% if not tier2_unlocked %}opacity: 0.3; filter: grayscale(100%);{% endif %}">🥉</div>
+                <div style="flex: 1;">
+                    <div style="background: {% if tier2_unlocked %}#ff9800{% else %}#bdbdbd{% endif %}; color: white; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; display: inline-block; margin-bottom: 1rem;">TIER 2: BRONZE</div>
+                    <h3 style="font-size: 1.8rem; font-weight: 800; color: {% if tier2_unlocked %}var(--text-dark){% else %}var(--text-light){% endif %};">Community Helper</h3>
+                    <p style="color: {% if tier2_unlocked %}var(--text-medium){% else %}var(--text-light){% endif %}; margin: 0.5rem 0;">🍕 10% discount • 🎟️ 2 bonus coupons • 🏅 Bronze badge</p>
+                    <div style="margin-top: 1rem; font-weight: 700;">Requirement: <span style="color: #ff9800;">3 Donations</span></div>
+                    {% if not tier2_unlocked %}
+                    <div style="background: white; padding: 1rem; border-radius: 12px; margin-top: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Progress</span><span>{{ user.donations|length }}/3</span>
+                        </div>
+                        <div style="background: #e0e0e0; height: 8px; border-radius: 50px; overflow: hidden;">
+                            <div style="height: 100%; background: #ff9800; width: {{ (user.donations|length / 3 * 100)|int }}%;"></div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Tier 3: Silver (5 donations) -->
+        {% set tier3_unlocked = user.donations|length >= 5 %}
+        <div style="background: {% if tier3_unlocked %}linear-gradient(135deg, #f5f5f5, #e0e0e0){% else %}#f5f5f5{% endif %}; padding: 2rem; border-radius: 20px; border: 3px solid {% if tier3_unlocked %}#9e9e9e{% else %}#e0e0e0{% endif %}; margin-bottom: 2rem; position: relative;">
+            <div style="position: absolute; top: 20px; right: 20px; background: {% if tier3_unlocked %}#9e9e9e{% else %}#757575{% endif %}; color: white; padding: 0.5rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem;">
+                {% if tier3_unlocked %}✓ UNLOCKED{% else %}🔒 LOCKED{% endif %}
+            </div>
+            <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                <div style="font-size: 5rem; {% if not tier3_unlocked %}opacity: 0.3; filter: grayscale(100%);{% endif %}">🥈</div>
+                <div style="flex: 1;">
+                    <div style="background: {% if tier3_unlocked %}#9e9e9e{% else %}#bdbdbd{% endif %}; color: white; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; display: inline-block; margin-bottom: 1rem;">TIER 3: SILVER</div>
+                    <h3 style="font-size: 1.8rem; font-weight: 800; color: {% if tier3_unlocked %}var(--text-dark){% else %}var(--text-light){% endif %};">Generous Donor</h3>
+                    <p style="color: {% if tier3_unlocked %}var(--text-medium){% else %}var(--text-light){% endif %}; margin: 0.5rem 0;">🍕 15% discount • 🛍️ Shopping voucher • 🏅 Silver badge • ⭐ Priority support</p>
+                    <div style="margin-top: 1rem; font-weight: 700;">Requirement: <span style="color: #9e9e9e;">5 Donations</span></div>
+                    {% if not tier3_unlocked %}
+                    <div style="background: white; padding: 1rem; border-radius: 12px; margin-top: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Progress</span><span>{{ user.donations|length }}/5</span>
+                        </div>
+                        <div style="background: #e0e0e0; height: 8px; border-radius: 50px; overflow: hidden;">
+                            <div style="height: 100%; background: #9e9e9e; width: {{ (user.donations|length / 5 * 100)|int }}%;"></div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Tier 4: Gold (10 donations) -->
+        {% set tier4_unlocked = user.donations|length >= 10 %}
+        <div style="background: {% if tier4_unlocked %}linear-gradient(135deg, #fff8e1, #ffecb3){% else %}#f5f5f5{% endif %}; padding: 2rem; border-radius: 20px; border: 3px solid {% if tier4_unlocked %}#ffc107{% else %}#e0e0e0{% endif %}; margin-bottom: 2rem; position: relative;">
+            <div style="position: absolute; top: 20px; right: 20px; background: {% if tier4_unlocked %}#ffc107{% else %}#757575{% endif %}; color: white; padding: 0.5rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem;">
+                {% if tier4_unlocked %}✓ UNLOCKED{% else %}🔒 LOCKED{% endif %}
+            </div>
+            <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                <div style="font-size: 5rem; {% if not tier4_unlocked %}opacity: 0.3; filter: grayscale(100%);{% endif %}">🥇</div>
+                <div style="flex: 1;">
+                    <div style="background: {% if tier4_unlocked %}#ffc107{% else %}#bdbdbd{% endif %}; color: white; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; display: inline-block; margin-bottom: 1rem;">TIER 4: GOLD</div>
+                    <h3 style="font-size: 1.8rem; font-weight: 800; color: {% if tier4_unlocked %}var(--text-dark){% else %}var(--text-light){% endif %};">Community Champion</h3>
+                    <p style="color: {% if tier4_unlocked %}var(--text-medium){% else %}var(--text-light){% endif %}; margin: 0.5rem 0;">🍕 20% discount • 🛍️ Premium vouchers • 🏅 Gold badge • 🎯 VIP features • 📱 App access</p>
+                    <div style="margin-top: 1rem; font-weight: 700;">Requirement: <span style="color: #ffc107;">10 Donations</span></div>
+                    {% if not tier4_unlocked %}
+                    <div style="background: white; padding: 1rem; border-radius: 12px; margin-top: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Progress</span><span>{{ user.donations|length }}/10</span>
+                        </div>
+                        <div style="background: #e0e0e0; height: 8px; border-radius: 50px; overflow: hidden;">
+                            <div style="height: 100%; background: #ffc107; width: {{ (user.donations|length / 10 * 100)|int }}%;"></div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Tier 5: Platinum (25 donations) -->
+        {% set tier5_unlocked = user.donations|length >= 25 %}
+        <div style="background: {% if tier5_unlocked %}linear-gradient(135deg, #e3f2fd, #bbdefb){% else %}#f5f5f5{% endif %}; padding: 2rem; border-radius: 20px; border: 3px solid {% if tier5_unlocked %}#2196f3{% else %}#e0e0e0{% endif %}; margin-bottom: 2rem; position: relative;">
+            <div style="position: absolute; top: 20px; right: 20px; background: {% if tier5_unlocked %}#2196f3{% else %}#757575{% endif %}; color: white; padding: 0.5rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem;">
+                {% if tier5_unlocked %}✓ UNLOCKED{% else %}🔒 LOCKED{% endif %}
+            </div>
+            <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                <div style="font-size: 5rem; {% if not tier5_unlocked %}opacity: 0.3; filter: grayscale(100%);{% endif %}">💎</div>
+                <div style="flex: 1;">
+                    <div style="background: {% if tier5_unlocked %}#2196f3{% else %}#bdbdbd{% endif %}; color: white; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; display: inline-block; margin-bottom: 1rem;">TIER 5: PLATINUM</div>
+                    <h3 style="font-size: 1.8rem; font-weight: 800; color: {% if tier5_unlocked %}var(--text-dark){% else %}var(--text-light){% endif %};">Elite Contributor</h3>
+                    <p style="color: {% if tier5_unlocked %}var(--text-medium){% else %}var(--text-light){% endif %}; margin: 0.5rem 0;">🍕 25% discount • 🛍️ Exclusive vouchers • 💎 Platinum badge • 🎯 All VIP • 🎁 Monthly bonus • 🌟 Featured</p>
+                    <div style="margin-top: 1rem; font-weight: 700;">Requirement: <span style="color: #2196f3;">25 Donations</span></div>
+                    {% if not tier5_unlocked %}
+                    <div style="background: white; padding: 1rem; border-radius: 12px; margin-top: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Progress</span><span>{{ user.donations|length }}/25</span>
+                        </div>
+                        <div style="background: #e0e0e0; height: 8px; border-radius: 50px; overflow: hidden;">
+                            <div style="height: 100%; background: #2196f3; width: {{ (user.donations|length / 25 * 100)|int }}%;"></div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Tier 6: Diamond (50 donations) -->
+        {% set tier6_unlocked = user.donations|length >= 50 %}
+        <div style="background: {% if tier6_unlocked %}linear-gradient(135deg, #f3e5f5, #e1bee7){% else %}#f5f5f5{% endif %}; padding: 2rem; border-radius: 20px; border: 3px solid {% if tier6_unlocked %}#9c27b0{% else %}#e0e0e0{% endif %}; position: relative;">
+            <div style="position: absolute; top: 20px; right: 20px; background: {% if tier6_unlocked %}#9c27b0{% else %}#757575{% endif %}; color: white; padding: 0.5rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem;">
+                {% if tier6_unlocked %}✓ UNLOCKED{% else %}🔒 LOCKED{% endif %}
+            </div>
+            <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                <div style="font-size: 5rem; {% if not tier6_unlocked %}opacity: 0.3; filter: grayscale(100%);{% endif %}">👑</div>
+                <div style="flex: 1;">
+                    <div style="background: {% if tier6_unlocked %}#9c27b0{% else %}#bdbdbd{% endif %}; color: white; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; display: inline-block; margin-bottom: 1rem;">TIER 6: DIAMOND</div>
+                    <h3 style="font-size: 1.8rem; font-weight: 800; color: {% if tier6_unlocked %}var(--text-dark){% else %}var(--text-light){% endif %};">Legendary Hero</h3>
+                    <p style="color: {% if tier6_unlocked %}var(--text-medium){% else %}var(--text-light){% endif %}; margin: 0.5rem 0;">🍕 30% discount • 🛍️ Unlimited vouchers • 👑 Diamond badge • 🎯 Ultimate VIP • 🎁 Lifetime perks • 🌟 Hall of Fame</p>
+                    <div style="margin-top: 1rem; font-weight: 700;">Requirement: <span style="color: #9c27b0;">50 Donations</span></div>
+                    {% if not tier6_unlocked %}
+                    <div style="background: white; padding: 1rem; border-radius: 12px; margin-top: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Progress</span><span>{{ user.donations|length }}/50</span>
+                        </div>
+                        <div style="background: #e0e0e0; height: 8px; border-radius: 50px; overflow: hidden;">
+                            <div style="height: 100%; background: #9c27b0; width: {{ (user.donations|length / 50 * 100)|int }}%;"></div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Payment Coupons (Future) -->
+<section style="padding: 4rem 0; background: var(--bg-light);">
+    <div class="container">
+        <h3 style="font-size: 2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
+            <span style="font-size: 2.2rem;">💳</span>
+            <span>Payment Coupons (Coming Soon)</span>
+        </h3>
+
+        <p style="font-size: 1.05rem; color: var(--text-medium); margin-bottom: 2rem; max-width: 700px;">In the future, youll be able to link your digital wallets and cards to unlock extra savings when you donate through Frugra.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.75rem;">
+            <div style="background: white; border-radius: 16px; padding: 1.75rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border-left: 4px solid #4caf50;">
+                <div style="font-size: 2rem; margin-bottom: 0.75rem;">📱 UPI Boost</div>
+                <p style="color: var(--text-medium); margin-bottom: 0.75rem;">Extra cashback on donations paid via UPI apps (GPay, PhonePe, Paytm) once payment integration is live.</p>
+                <span style="font-size: 0.9rem; color: var(--text-light); font-weight: 600;">Status: Planned</span>
+            </div>
+
+            <div style="background: white; border-radius: 16px; padding: 1.75rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border-left: 4px solid #1976d2;">
+                <div style="font-size: 2rem; margin-bottom: 0.75rem;">💳 Card Rewards</div>
+                <p style="color: var(--text-medium); margin-bottom: 0.75rem;">Partner bank offers for credit / debit cards  like bonus points or fee waivers for regular donors.</p>
+                <span style="font-size: 0.9rem; color: var(--text-light); font-weight: 600;">Status: Planned</span>
+            </div>
+
+            <div style="background: white; border-radius: 16px; padding: 1.75rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border-left: 4px solid #ff9800;">
+                <div style="font-size: 2rem; margin-bottom: 0.75rem;">🏦 Wallet Cashbacks</div>
+                <p style="color: var(--text-medium); margin-bottom: 0.75rem;">Special wallet coupons for donors who support campaigns during festivals or monthly drives.</p>
+                <span style="font-size: 0.9rem; color: var(--text-light); font-weight: 600;">Status: Planned</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section style="padding: 4rem 0; background: var(--bg-light);">
+    <div class="container">
+        <div style="background: white; border-radius: 24px; padding: 4rem; text-align: center; box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12); max-width: 800px; margin: 0 auto;">
+            <div style="font-size: 5rem; margin-bottom: 1.5rem;">🚀</div>
+            <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark); margin-bottom: 1rem;">Start Earning Rewards Today!</h2>
+            <p style="font-size: 1.2rem; color: var(--text-medium); margin-bottom: 2.5rem;">Every donation brings you closer to amazing rewards and makes a real difference.</p>
+            <a href="{{ url_for('donate') }}" class="btn-primary" style="font-size: 1.2rem; padding: 1.25rem 3rem;">Donate Food Now</a>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var buttons = document.querySelectorAll('.copy-coupon-btn');
+    buttons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var code = this.getAttribute('data-code');
+            if (!code) {
+                return;
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(function() {
+                    alert('Coupon code copied: ' + code);
+                }).catch(function() {
+                    alert('Unable to copy code automatically. Please copy it manually: ' + code);
+                });
+            } else {
+                // Fallback for very old browsers
+                var tempInput = document.createElement('input');
+                tempInput.value = code;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    alert('Coupon code copied: ' + code);
+                } catch (e) {
+                    alert('Unable to copy code automatically. Please copy it manually: ' + code);
+                }
+                document.body.removeChild(tempInput);
+            }
+        });
+    });
+});
+</script>
+
+<style>
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+</style>
+{% endblock %}
